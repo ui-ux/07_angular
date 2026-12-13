@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ChildForComponent } from './child-for-component';
-import { AppModule } from '../../app.module';
+import { AppModule } from '../../app-module';
 
 describe('ChildForComponent', () => {
   let component: ChildForComponent;

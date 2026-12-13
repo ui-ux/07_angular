@@ -1,0 +1,29 @@
+.lifecycle-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+dt {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+}
+
+.lifecycle-demo {
+  padding: 1rem;
+  border-radius: 8px;
+  background: #eff6ff;
+}
+
+.conclusion {
+  padding: 1rem;
+  border-left: 4px solid #2563eb;
+  background: #eff6ff;
+}

@@ -1,0 +1,14 @@
+<section class="concept-card">
+  <h3>OnPush + markForCheck()</h3>
+  <p>
+    A signal updates the view automatically because the template reads it. An
+    asynchronous change to a regular TypeScript field outside an event does not
+    guarantee an OnPush check.
+  </p>
+  <div class="demo">
+    <button type="button" (click)="increment()">Signal +1</button>
+    <button type="button" (click)="scheduleExternalUpdate()">Async update + markForCheck</button>
+  </div>
+  <p>Signal count: {{ count() }}</p>
+  <p>External count: {{ externalCount }}</p>
+</section>

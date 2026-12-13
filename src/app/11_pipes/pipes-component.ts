@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { InitialsPipe } from './initials.pipe';
+import { InitialsPipe } from './initials-pipe';
 
 @Component({
   selector: 'app-pipes',

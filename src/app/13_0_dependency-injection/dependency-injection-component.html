@@ -1,0 +1,98 @@
+<section class="di-page">
+  <header>
+    <p class="eyebrow">13.0 · Dependency Injection</p>
+    <h1>Як Angular створює та передає залежності</h1>
+    <p>
+      Dependency Injection (DI) — це механізм, у якому Angular створює потрібний об'єкт
+      і передає його компоненту або іншому сервісу. Компонент не створює сервіс через
+      <code>new</code>.
+    </p>
+  </header>
+
+  <article class="card">
+    <h2>Що означає <code>providedIn: 'root'</code></h2>
+    <pre><code>@Injectable({{ '{' }}
+  providedIn: 'root',
+{{ '}' }})
+export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
+    <p>
+      Сервіс реєструється в кореневому injector застосунку. Angular створює його лише
+      під час першого запиту, а потім повертає той самий екземпляр усім споживачам
+      цього injector-а.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Два способи отримати залежність</h2>
+    <div class="examples">
+      <div>
+        <h3>Constructor injection</h3>
+        <pre><code>constructor(
+  private rootCounter: RootCounterService,
+) {{ '{' }}{{ '}' }}</code></pre>
+      </div>
+      <div>
+        <h3>Функція <code>inject()</code></h3>
+        <pre><code>private componentCounter =
+  inject(ComponentCounterService);</code></pre>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Практика: root і локальний provider</h2>
+    <p>
+      Root-сервіс зареєстрований через <code>providedIn: 'root'</code>. Компонентний
+      сервіс передано через <code>providers</code> на цьому компоненті.
+    </p>
+    <div class="demo-grid">
+      <section>
+        <h3>RootCounterService</h3>
+        <p>Екземпляр: {{ rootInstanceId }}</p>
+        <p>Лічильник: {{ rootCount }}</p>
+        <button type="button" (click)="incrementRoot()">Збільшити root</button>
+      </section>
+      <section>
+        <h3>ComponentCounterService</h3>
+        <p>Екземпляр: {{ componentInstanceId }}</p>
+        <p>Лічильник: {{ componentCount }}</p>
+        <button type="button" (click)="incrementComponent()">Збільшити local</button>
+      </section>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Варіанти <code>providedIn</code></h2>
+    <dl>
+      <dt><code>'root'</code></dt>
+      <dd>Один екземпляр у кореневому injector застосунку. Найчастіший варіант.</dd>
+
+      <dt><code>'platform'</code></dt>
+      <dd>Реєстрація в platform injector для кількох Angular-застосунків на одній platform.</dd>
+
+      <dt><code>'any'</code></dt>
+      <dd>
+        Окремий екземпляр для кожного injector-а, зокрема для lazy-loaded модулів.
+        Це не гарантує один екземпляр на весь застосунок.
+      </dd>
+
+      <dt><code>null</code></dt>
+      <dd>
+        Автоматична реєстрація вимкнена. Сервіс потрібно явно додати до
+        <code>providers</code>.
+      </dd>
+    </dl>
+  </article>
+
+  <article class="card">
+    <h2>Де ще можна зареєструвати provider</h2>
+    <ul>
+      <li><code>providers: [Service]</code> у NgModule — для scope цього модуля.</li>
+      <li><code>providers: [Service]</code> у компоненті — окремий екземпляр для компонента.</li>
+      <li>
+        <code>providers: [{{ '{' }} provide: Token, useValue: value {{ '}' }}]</code>
+        — підміна або власне значення.
+      </li>
+    </ul>
+  </article>
+</section>

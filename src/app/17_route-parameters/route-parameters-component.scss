@@ -1,0 +1,52 @@
+.route-lesson {
+  max-width: 52rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.25rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.route-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.route-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem;
+  color: inherit;
+  text-align: left;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.35rem;
+}
+
+.route-link:hover {
+  background: #e2e8f0;
+}
+
+.route-link span:last-child {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.route-link small {
+  color: #475569;
+}
+
+.route-id {
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  color: white;
+  background: #1d4ed8;
+  border-radius: 50%;
+}

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChildInputDecoratorComponent } from './child-input-decorator.component';
-import { AppModule } from '../../app.module';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { ChildInputDecoratorComponent } from './child-input-decorator-component';
+import { AppModule } from '../../app-module';
 
 describe('ChildInputDecoratorComponent', () => {
   let component: ChildInputDecoratorComponent;

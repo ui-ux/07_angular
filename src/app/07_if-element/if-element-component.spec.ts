@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { IfElementComponent } from './if-element-component';
-import { AppModule } from '../app.module';
 
 describe('IfElementComponent', () => {
   let component: IfElementComponent;
@@ -9,7 +8,7 @@ describe('IfElementComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppModule],
+      imports: [IfElementComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(IfElementComponent);
@@ -27,12 +26,12 @@ describe('IfElementComponent', () => {
     fixture.detectChanges();
 
     expect(component.status).toBe('loading');
-    expect(fixture.nativeElement.textContent).toContain('Завантажуємо дані');
+    expect(fixture.nativeElement.textContent).toContain('Loading data…');
 
     buttons[2].click();
     fixture.detectChanges();
 
     expect(component.status).toBe('empty');
-    expect(fixture.nativeElement.textContent).toContain('Даних поки немає.');
+    expect(fixture.nativeElement.textContent).toContain('No data available.');
   });
 });

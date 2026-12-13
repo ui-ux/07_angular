@@ -1,0 +1,40 @@
+<section class="route-detail">
+  <p class="eyebrow">URL parameter: <code>:id</code></p>
+  @if (selectedLesson; as lesson) {
+    <h3>{{ lesson.name }}</h3>
+    <p>{{ lesson.detail }}</p>
+  } @else {
+    <h3>Lesson ID {{ listId }} is not in this example</h3>
+    <p>Choose an ID from the list to see a matching route parameter.</p>
+  }
+  <p class="route-url">
+    The current address includes <code>/home/route-parameter-lessons/{{ listId }}</code>.
+  </p>
+
+  <div class="route-actions">
+    <button type="button" class="btn btn-primary" (click)="goPrev()" [disabled]="listId === '1'">
+      Previous lesson
+    </button>
+    <button type="button" class="btn btn-primary" (click)="goNext()" [disabled]="listId === '5'">
+      Next lesson
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="back()">
+      Back to all examples
+    </button>
+  </div>
+
+  <h4>Nested child routes</h4>
+  <p>
+    These child pages are rendered in the router outlet below while the parent
+    route parameter remains in the URL.
+  </p>
+  <div class="route-actions">
+    <button type="button" class="btn btn-primary" (click)="goOne()">
+      Open child route one
+    </button>
+    <button type="button" class="btn btn-primary" (click)="goTwo()">
+      Open child route two
+    </button>
+  </div>
+  <router-outlet></router-outlet>
+</section>

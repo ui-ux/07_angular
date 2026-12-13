@@ -1,0 +1,22 @@
+<section class="route-lesson">
+  <p class="eyebrow">Angular Router</p>
+  <h2>Route parameters and nested routes</h2>
+  <p>
+    Each lesson has a title and a short summary. Select one to read the full explanation at
+    <code>/home/route-parameter-lessons/:id</code>; the lesson ID remains shareable in the URL.
+  </p>
+  <h3>Choose a route parameter example</h3>
+  <ul class="route-list">
+    @for (item of list; track item.id) {
+      <li>
+        <button type="button" class="route-link" (click)="onSelect(item)">
+          <span class="route-id">{{ item.id }}</span>
+          <span>
+            <strong>{{ item.name }}</strong>
+            <small>{{ item.description }}</small>
+          </span>
+        </button>
+      </li>
+    }
+  </ul>
+</section>

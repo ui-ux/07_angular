@@ -1,0 +1,77 @@
+<section class="loading-strategies">
+  <p class="eyebrow">Angular Router</p>
+  <h2>Route loading strategies</h2>
+  <p>
+    This page is lazy-loaded when you navigate to it. The examples below compare eager loading,
+    loading on navigation, and preloading in the background.
+  </p>
+
+  <article class="strategy-card">
+    <h3>1. Eager loading</h3>
+    <p>
+      A route with <code>component</code> and a normal TypeScript import is included in the initial
+      application bundle. It is simple, but the initial download grows as more pages are added.
+    </p>
+    <pre><code>{{ eagerRouteExample }}</code></pre>
+  </article>
+
+  <article class="strategy-card">
+    <h3>2. Lazy loading on navigation</h3>
+    <p>
+      <code>loadComponent</code> downloads a standalone page when its route is first opened.
+      <code>loadChildren</code> does the same for a group of child routes. The browser requests a
+      separate JavaScript chunk; subsequent visits reuse the loaded code.
+    </p>
+    <pre><code>{{ lazyRouteExample }}</code></pre>
+    <p>
+      The route for this page uses <code>loadComponent</code>. In the route configuration, the
+      comment labels this as lazy loading on navigation.
+    </p>
+  </article>
+
+  <article class="strategy-card">
+    <h3>3. Preload lazy routes in the background</h3>
+    <p>
+      <code>PreloadAllModules</code> starts fetching lazy route code in the background after the
+      initial navigation. The first click on a route can then feel faster, at the cost of using
+      bandwidth for routes the user may never visit.
+    </p>
+    <pre><code>{{ preloadAllExample }}</code></pre>
+    <p>
+      This option is shown as an example and is not enabled globally in this app, so the lazy
+      navigation example remains on-demand.
+    </p>
+  </article>
+
+  <article class="strategy-card">
+    <h3>4. Selective background preloading</h3>
+    <p>
+      A custom <code>PreloadingStrategy</code> can check route metadata and preload only selected
+      routes. Mark a route with <code>data: &#123; preload: true &#125;</code>, then have the
+      strategy call the provided loader only for marked routes.
+    </p>
+    <pre><code>{{ selectivePreloadExample }}</code></pre>
+    <p>A minimal selective strategy checks that metadata and loads only marked routes:</p>
+    <pre><code>{{ selectiveStrategyExample }}</code></pre>
+    <p>Register the strategy with the Router:</p>
+    <pre><code>{{ selectiveRouterConfigExample }}</code></pre>
+  </article>
+
+  <article class="strategy-card">
+    <h3>5. Lazy rendering inside a page with &#64;defer</h3>
+    <p>
+      <code>&#64;defer</code> delays rendering a part of an already-open page; it is not route
+      navigation. Use a placeholder or loading block while a deferred section is being rendered.
+    </p>
+    <pre><code>{{ deferExample }}</code></pre>
+  </article>
+
+  <article class="strategy-card">
+    <h3>Showing a loading indicator during navigation</h3>
+    <p>
+      A global indicator can listen for <code>NavigationStart</code> and clear on
+      <code>NavigationEnd</code>, <code>NavigationCancel</code>, or <code>NavigationError</code>.
+      This represents router navigation in general; it is separate from background preloading.
+    </p>
+  </article>
+</section>

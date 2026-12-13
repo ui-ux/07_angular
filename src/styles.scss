@@ -26,7 +26,7 @@ body {
   margin: 0;
   background: #f4f7fb;
   color: var(--color-text);
-  font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.55;
 }
 
@@ -50,7 +50,10 @@ button {
   background: var(--color-primary);
   color: #fff;
   cursor: pointer;
-  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
 }
 
 button:hover:not(:disabled) {
@@ -75,7 +78,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-input:not([type="checkbox"]):not([type="radio"]),
+input:not([type='checkbox']):not([type='radio']),
 select,
 textarea {
   width: min(100%, 28rem);
@@ -85,10 +88,12 @@ textarea {
   border-radius: 0.5rem;
   background: var(--color-surface);
   color: var(--color-text);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
-input:not([type="checkbox"]):not([type="radio"]):focus,
+input:not([type='checkbox']):not([type='radio']):focus,
 select:focus,
 textarea:focus {
   border-color: var(--color-primary);
@@ -96,8 +101,8 @@ textarea:focus {
   box-shadow: 0 0 0 3px var(--color-focus);
 }
 
-input[type="checkbox"],
-input[type="radio"] {
+input[type='checkbox'],
+input[type='radio'] {
   accent-color: var(--color-primary);
 }
 
@@ -173,7 +178,7 @@ tbody tr:hover {
 code {
   overflow-wrap: anywhere;
   color: var(--color-primary-dark);
-  font-family: Consolas, "Courier New", monospace;
+  font-family: Consolas, 'Courier New', monospace;
 }
 
 pre {
@@ -188,7 +193,7 @@ pre {
 }
 
 pre code {
-  color: inherit;
+  color: var(--color-primary-dark);
 }
 
 .page-card {
@@ -271,7 +276,7 @@ app-home .main > router-outlet + *:not(:has(.page-card, .page)) {
   box-shadow: var(--shadow-card);
 }
 
-[role="alert"],
+[role='alert'],
 .error,
 .text-danger {
   color: #b42318;

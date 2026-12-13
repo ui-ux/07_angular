@@ -1,58 +1,137 @@
-# Angular learning app
+# Angular learning application
 
-Навчальний проєкт на Angular 21. Кожен розділ у навігації показує окрему можливість Angular; компоненти організовано за навчальними темами.
+This repository is an Angular 21 learning project. Its navigation is organized as
+small, focused examples of Angular APIs, runtime behavior, and interview topics.
 
-## Запуск
+The Ukrainian interview course is available as a separate Word document:
+`ANGULAR_COURSE.docx`. It explains each learning folder, Angular behavior, and
+the TypeScript/JavaScript perspective.
 
-Потрібні Node.js 20.19+, 22.12+ або 24+ та npm.
+## Requirements
 
-У корені проєкту:
+- Node.js 20.19+, 22.12+, or 24+
+- npm
+
+## Install and run
+
+From the repository root:
 
 ```powershell
 npm ci
 npm start
 ```
 
-Застосунок відкривається за адресою `http://localhost:4200/`. Для production-збірки виконайте `npm run build`.
+The development server is available at `http://localhost:4200/`.
 
-Unit-тести працюють на Vitest через вбудований Angular CLI builder. Запустіть їх командою `npm test`.
+Build the application with:
 
-Якщо інсталяція залежностей завершується помилкою мережі, перевірте доступ до npm registry і налаштування проксі/VPN; помилка підключення не виправляється змінами Angular-коду.
+```powershell
+npm run build
+```
 
-## Що демонструє проєкт
+Run the complete Vitest suite with:
 
-| Розділ | Приклади |
+```powershell
+npm test -- --watch=false
+```
+
+## Learning sections
+
+| Folder or route | What it demonstrates |
 |---|---|
-| `elements-model-view`, `event` | Компоненти, шаблони, прив’язка даних та обробка подій |
-| `input-decorator`, `output-parent`, `for-parent` | Обмін даними між батьківськими й дочірніми компонентами |
-| `if-element`, `ng-class`, `ng-style`, `switch`, `pipes` | Умовний та списковий рендеринг, атрибути й pipes |
-| `template-directive-forms`, `reactive-forms` | Два підходи до форм і базова валідація |
-| `client`, `custom-service` | HttpClient, сервіси, типізовані Observable, стани завантаження й помилок |
-| `route-parameters` | Параметри URL і вкладені маршрути |
-| `ngrx`, `ngrx-periodic`, `ngrx-json`, `ngrx-entity`, `store-routing-page` | Store, reducers, actions, selectors, effects, entity та router-store |
-| `concepts` | Lazy loading, resolver, `CanDeactivate`, lifecycle hooks, `ViewChild`, content projection, власна директива й pipe, Signals, `OnPush`, async/cross-field валідація та `FormArray` |
-| `angular-features` | Окремий lazy-loaded блок із 10 Signals прикладами, Standalone components і поясненням Zoneless; async resource використовує RxJS і `toSignal` |
+| `00_home`–`10_switch` | Components, templates, events, inputs, outputs, `@for`, `@if`, `ngClass`, `ngStyle`, and `@switch` |
+| `11_pipes` | Pure and impure pipe behavior |
+| `12_reactive-forms` | Template-driven forms, reactive forms, validation, groups, and arrays |
+| `13_0_dependency-injection` | Constructor injection, `inject()`, providers, scopes, and `providedIn` |
+| `13_client` | Typed HTTP services, `HttpClient`, loading/error states, and service testing |
+| `14_directives` | Custom attribute directives |
+| `15_content-projection` | `<ng-content>`, projection slots, and component composition |
+| `16_can-deactivate` | Route guard behavior |
+| `17_route-parameters` | URL parameters, nested routes, lazy loading, and route-loading strategies |
+| `18_store` | NgRx actions, reducers, selectors, effects, entity state, and store integration |
+| `19_angular-features` | Signals, standalone components, zoneless change detection, and experimental Signal Forms |
+| `20_angular-concepts` | Change Detection, OnPush, input references, signals, and `markForCheck()` |
+| `21_environment` | Environment configuration |
+| `ANGULAR_COURSE.docx` | Detailed Ukrainian interview course with a conclusion for every learning topic |
 
-## Структура та навігація
+## Angular course
 
-- `src/main.ts` запускає застосунок через `AppModule` (NgModule-підхід).
-- `src/app/app.routes.ts` містить єдину конфігурацію маршрутів; `AppRoutingModule` передає її в Router.
-- Основні навчальні розділи завантажуються в оболонці `HomeComponent`; `concepts` підключений як lazy-loaded feature module.
-- `angular-features` доступний з навігації як окремий lazy-loaded блок із власними дочірніми маршрутами; standalone-компоненти маршрутизуються без зміни запуску через `AppModule`.
-- Загальні компоненти розміщені у відповідних тематичних папках. Спільні HTTP-модель і сервіси — у `src/app/models` та `src/app/services`.
+The `ANGULAR_COURSE.docx` file is a separate learning document. It explains:
 
-У `angular-features/signals/example10` демонстрація асинхронного стану використовує `HttpClient`, `toObservable`, `switchMap` та `toSignal`. Зміна ID скасовує попередній HTTP-запит; завантаження, помилки та успішна відповідь показуються окремо. Zoneless-сторінка пояснює підхід, але не вимикає Zone.js у застосунку.
+- what each Angular feature does;
+- how Angular performs the operation;
+- how the behavior maps to JavaScript/TypeScript;
+- when to use each API;
+- common mistakes and interview-oriented conclusions.
 
-## HTTP та API
+The `@for` lesson is intentionally detailed because it demonstrates:
 
-`ListService` повертає типізований `Post`, а `ApiUrlInterceptor` перетворює внутрішні URL виду `/api/...` на адресу з `environment.apiUrl`. Параметри `_page` і `_limit` використовуються для сторінкового API JSONPlaceholder.
+- embedded view creation;
+- stable `track` identity;
+- `$index`;
+- `@empty`;
+- DOM view reuse;
+- JavaScript array iteration versus Angular reconciliation.
 
-JSONPlaceholder — демонстраційний сервіс: запити на оновлення повертають приклад відповіді, але не зберігають зміни як справжній backend. Для власного API змініть `apiUrl` у `src/app/environment.ts`.
+The Change Detection lesson explains:
 
-## Автентифікація
+- change detection triggers;
+- component-tree traversal;
+- OnPush scopes;
+- `Object.is` input comparison;
+- mutable versus immutable object updates;
+- signals;
+- `markForCheck()`;
+- AsyncPipe;
+- zoneless notifications.
 
-Поточний `AuthService` — лише навчальна імітація: перевірка облікових даних виконується у браузері, а token зберігається в `localStorage`. Це не захищає реальні сторінки чи дані. У production потрібні backend-перевірка, безпечне керування сесією та відповідні серверні правила доступу. Не використовуйте демонстраційні значення як справжні облікові дані.
+## Project structure
 
-## Інтернаціоналізація та стилі
+- `src/main.ts` bootstraps the application through `AppModule`.
+- `src/app/app-routes.ts` contains the main route configuration.
+- `src/app/app-routing-module.ts` connects the route configuration to Angular Router.
+- `src/app/19_angular-features` is a lazy-loaded feature route tree.
+- `src/app/20_angular-concepts` contains Change Detection and OnPush examples.
+- `src/app/21_environment/environment.ts` contains environment configuration.
+- `ANGULAR_COURSE.docx` contains the detailed interview course.
+- `src/app/18_store/store` contains shared NgRx actions, effects, reducers,
+  selectors, and state.
 
-Переклади розміщені в `src/assets/i18n`. Загальні стилі — у `src/styles.scss`, стилі окремих прикладів — поруч із компонентами. Angular Material уже налаштований у проєкті; для нових прикладів додаткових UI-залежностей не потрібно.
+## Testing
+
+The test runner is Angular's unit-test builder with Vitest. Tests are colocated
+with components and services under `src/app`.
+
+The test suite covers:
+
+- component creation and rendering;
+- interaction and change detection;
+- service/API behavior;
+- dependency injection overrides;
+- navigation links;
+- the Word course document;
+- Signal Forms;
+- Change Detection and OnPush.
+
+## Authentication
+
+`AuthService` is a learning-only imitation. Credentials are checked in the browser,
+and the demo token is stored in `localStorage`. This does not protect real pages
+or data.
+
+For production, use backend authentication, secure session management, and
+server-side authorization rules. Never use demo credentials as real credentials.
+
+## Environment and secrets
+
+`src/app/21_environment/environment.ts` contains frontend configuration.
+Do not store secrets in frontend environment files because browser bundles are
+publicly downloadable.
+
+## Internationalization and styles
+
+Translations are stored in `src/assets/i18n`. Global styles are in
+`src/styles.scss`; feature styles are colocated with their components.
+
+Angular Material is configured in the project. New learning examples should avoid
+adding UI dependencies unless the example specifically needs them.

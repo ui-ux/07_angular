@@ -1,0 +1,132 @@
+import { Routes } from '@angular/router';
+import { AuthenticationComponent } from './authentication/authentication-component';
+import { AuthGuard } from './13_client/guards/auth-guard';
+import { HomeComponent } from './00_home/home-component';
+import { ElementsModelViewComponent } from './02_elements-model-view/elements-model-view-component';
+import { EventComponent } from './03_event/event-component';
+import { OutputParentComponent } from './05_output-parent/output-parent-component';
+import { ForParentComponent } from './06_for-parent/for-parent-component';
+import { IfElementComponent } from './07_if-element/if-element-component';
+import { NgClassComponent } from './08_ng-class/ng-class-component';
+import { NgStyleComponent } from './09_ng-style/ng-style-component';
+import { SwitchComponent } from './10_switch/switch-component';
+import { PipesComponent } from './11_pipes/pipes-component';
+import { ClientComponent } from './13_client/pages/00_client/client-component';
+import { PagedListComponent } from './13_client/pages/01_paged-list/paged-list-component';
+import { UpdateTitleComponent } from './13_client/pages/03_update-title/update-title-component';
+import { UpdateAllTitlesComponent } from './13_client/pages/04_update-all-titles/update-all-titles-component';
+import { PostByIdComponent } from './13_client/pages/02_post-by-id/post-by-id-component';
+import { DeletePostComponent } from './13_client/pages/05_delete-post/delete-post-component';
+import { CustomServiceComponent } from './13_1_custom-service/custom-service-component';
+import { DependencyInjectionComponent } from './13_0_dependency-injection/dependency-injection-component';
+import { AngularConceptsComponent } from './20_angular-concepts/angular-concepts-component';
+import { DirectivesComponent } from './14_directives/component/directives-component';
+
+import { UnsavedChangesComponent } from './16_can-deactivate/unsaved-changes-component';
+import { UnsavedChangesGuard } from './16_can-deactivate/unsaved-changes-guard';
+import { TemplateDirectiveFormsComponent } from './12_reactive-forms/12_1_template-driven-forms/template-driven-forms-component';
+import { ReactiveFormsComponent } from './12_reactive-forms/12_2_reactive-forms/reactive-forms-component';
+import { ReactiveValidationComponent } from './12_reactive-forms/12_3_reactive-validation/reactive-validation-component';
+import { ReactiveStructureComponent } from './12_reactive-forms/12_4_reactive-structure/reactive-structure-component';
+import { PageNotFoundComponent } from './01_page-not-found/page-not-found-component';
+import { RouteParametersComponent } from './17_route-parameters/route-parameters-component';
+import { RouteParametersDetailsComponent } from './17_route-parameters/route-parameters-details/route-parameters-details-component';
+import { ChildTestOneComponent } from './17_route-parameters/child-test-one/child-test-one-component';
+import { ChildTestTwoComponent } from './17_route-parameters/child-test-two/child-test-two-component';
+import { NgRxMainComponent } from './18_store/02_ng-rx-main/ng-rx-main-component';
+import { NgRxPeriodicComponent } from './18_store/03_ng-rx-main-periodic/ng-rx-periodic-component';
+import { NgRxJsonComponent } from './18_store/04_ng-rx-json/ng-rx-json-component';
+import { UsersGuard } from './18_store/04_ng-rx-json/guards/users-guard';
+import { StoreModulePageComponent } from './18_store/01_store-module-page/store-module-page-component';
+import { NgrxEntityComponent } from './18_store/05_ngrx-entity/ngrx-entity-component';
+import { InputDecoratorComponent } from './04_input-decorator/input-decorator-component';
+import { ContentProjectionComponent } from './15_content-projection/component/content-projection-component';
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'login' },
+  { path: 'login', component: AuthenticationComponent },
+  {
+    path: 'home',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'elements-model-view' },
+      { path: 'elements-model-view', component: ElementsModelViewComponent },
+      { path: 'event', component: EventComponent },
+      { path: 'input-decorator', component: InputDecoratorComponent },
+      { path: 'output-parent', component: OutputParentComponent },
+      { path: 'for-parent', component: ForParentComponent },
+      { path: 'if-element', component: IfElementComponent },
+      { path: 'ng-class', component: NgClassComponent },
+      { path: 'ng-style', component: NgStyleComponent },
+      { path: 'switch', component: SwitchComponent },
+      { path: 'pipes', component: PipesComponent },
+      { path: 'client', component: ClientComponent },
+      { path: 'client-paged', component: PagedListComponent },
+      { path: 'client-update-title', component: UpdateTitleComponent },
+      { path: 'client-update-all-titles', component: UpdateAllTitlesComponent },
+      { path: 'client-post-by-id', component: PostByIdComponent },
+      { path: 'client-delete-post', component: DeletePostComponent },
+      { path: 'directives', component: DirectivesComponent },
+      { path: 'content-projection', component: ContentProjectionComponent },
+      {
+        path: 'unsaved-changes',
+        component: UnsavedChangesComponent,
+        canDeactivate: [UnsavedChangesGuard],
+      },
+      { path: 'custom-service', component: CustomServiceComponent },
+      {
+        path: 'dependency-injection',
+        component: DependencyInjectionComponent,
+      },
+      { path: 'template-directive-forms', component: TemplateDirectiveFormsComponent },
+      { path: 'template-driven-forms', component: TemplateDirectiveFormsComponent },
+      { path: 'reactive-forms', component: ReactiveFormsComponent },
+      { path: 'reactive-validation', component: ReactiveValidationComponent },
+      { path: 'reactive-structure', component: ReactiveStructureComponent },
+      {
+        path: 'route-parameter-lessons',
+        component: RouteParametersComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'route-parameter-lessons/:id',
+        component: RouteParametersDetailsComponent,
+        children: [
+          { path: 'test-one', component: ChildTestOneComponent },
+          { path: 'test-two', component: ChildTestTwoComponent },
+        ],
+      },
+      // Lazy loading on navigation: fetch this page when its route is first opened.
+      {
+        path: 'route-loading-strategies',
+        loadComponent: () =>
+          import('./17_route-parameters/route-loading-strategies/route-loading-strategies-component').then(
+            (module) => module.RouteLoadingStrategiesComponent,
+          ),
+      },
+      { path: 'ngrx', component: NgRxMainComponent },
+      { path: 'ngrx-periodic', component: NgRxPeriodicComponent },
+      { path: 'ngrx-json', component: NgRxJsonComponent, canActivate: [UsersGuard] },
+      {
+        path: 'store-routing-page/:carId',
+        component: StoreModulePageComponent,
+        title: 'Store Routing Page',
+      },
+      { path: 'ngrx-entity', component: NgrxEntityComponent },
+      // Lazy-load the Angular Features route tree when navigating to it.
+      {
+        path: 'angular-features',
+        loadChildren: () =>
+          import('./19_angular-features/angular-features-routes').then(
+            (module) => module.ANGULAR_FEATURES_ROUTES,
+          ),
+      },
+      {
+        path: 'angular-concepts',
+        component: AngularConceptsComponent,
+      },
+    ],
+  },
+  { path: '**', component: PageNotFoundComponent },
+];

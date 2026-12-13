@@ -1,0 +1,44 @@
+<section class="concept-card">
+  <h2>Change Detection and OnPush</h2>
+  <p>
+    Change Detection checks whether Angular state changed and whether the DOM needs an
+    update. Angular traverses the component tree, compares bindings with previous
+    values, and updates only the nodes that require an update.
+  </p>
+
+  <div class="demo">
+    <button type="button" (click)="incrementSignal()">Signal +1</button>
+    <button type="button" (click)="mutateObjectInPlace()">Mutate object in place</button>
+    <button type="button" (click)="replaceObjectReference()">Replace object reference</button>
+  </div>
+
+  <p>Signal count: {{ count() }}</p>
+  <p>Object value: {{ mutableReference().value }}</p>
+
+  <article>
+    <h3>How it works in JavaScript/TypeScript</h3>
+    <p>
+      From a JavaScript perspective, Angular does not directly observe every variable.
+      It receives a notification from an event, signal, AsyncPipe, or markForCheck(),
+      then runs change detection and checks bindings. Angular compares object references
+      with <code>Object.is</code>; changing a property inside the same object does not
+      change the reference.
+    </p>
+  </article>
+
+  <article>
+    <h3>What OnPush checks</h3>
+    <ul>
+      <li>A new input reference in the component subtree.</li>
+      <li>An event in this component or a descendant.</li>
+      <li>A signal read by the template changed.</li>
+      <li>The component was marked for check with markForCheck().</li>
+      <li>AsyncPipe received a new value.</li>
+    </ul>
+    <p>
+      OnPush does not disable UI updates. It limits automatic subtree traversal.
+      A mutable object without a new reference may not update the view, so prefer a
+      new object or a signal.
+    </p>
+  </article>
+</section>

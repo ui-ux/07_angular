@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { NgStyleComponent } from './ng-style-component';
-import { AppModule } from '../app.module';
+import { AppModule } from '../app-module';
 
 describe('NgStyleComponent', () => {
   let component: NgStyleComponent;

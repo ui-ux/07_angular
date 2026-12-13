@@ -1,0 +1,54 @@
+<section class="page-card">
+  <p class="eyebrow">Angular 21.2 · Experimental</p>
+  <h2>Signal Forms</h2>
+  <p>
+    Signal Forms використовують signal як модель даних і <code>[formField]</code> для
+    двостороннього зв'язку з HTML-контролами.
+  </p>
+
+  <form (submit)="$event.preventDefault(); submit()">
+    <label>
+      Email
+      <input type="email" [formField]="registrationForm.email" />
+    </label>
+    @if (registrationForm.email().touched() && registrationForm.email().invalid()) {
+      <p class="error">{{ registrationForm.email().errors()[0]?.message }}</p>
+    }
+
+    <label>
+      Password
+      <input type="password" [formField]="registrationForm.password" />
+    </label>
+    @if (registrationForm.password().touched() && registrationForm.password().invalid()) {
+      <p class="error">{{ registrationForm.password().errors()[0]?.message }}</p>
+    }
+
+    <label>
+      Age
+      <input type="number" [formField]="registrationForm.age" />
+    </label>
+
+    <div class="demo">
+      <button type="submit">Submit</button>
+      <button type="button" class="secondary" (click)="reset()">Reset</button>
+    </div>
+  </form>
+
+  <div class="result" aria-live="polite">
+    <p>Model: {{ model() | json }}</p>
+    <p>Form valid: {{ registrationForm().valid() }}</p>
+    <p>Submitted: {{ submitted() | json }}</p>
+  </div>
+
+  <article class="conclusion">
+    <h3>Висновок</h3>
+    <p>
+      Signal Forms — це experimental API Angular 21 для форм, у яких model signal є джерелом
+      істини. <code>form()</code> створює FieldTree, а <code>[formField]</code> синхронізує
+      поле з DOM. У TypeScript це звичайні signal-операції: <code>model.set()</code>,
+      <code>value.set()</code> та reactive <code>valid()</code>/<code>touched()</code>.
+      Для production слід перевіряти стабільність API та використовувати Reactive Forms,
+      якщо потрібна довгострокова backward compatibility.
+    </p>
+  </article>
+</section>

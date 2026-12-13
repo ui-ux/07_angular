@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ElementsModelViewComponent } from './elements-model-view-component';
-import { AppModule } from '../app.module';
+import { AppModule } from '../app-module';
 
 describe('ElementsModelViewComponent', () => {
   let component: ElementsModelViewComponent;

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { OutputParentComponent } from './output-parent-component';
-import { AppModule } from '../app.module';
+import { AppModule } from '../app-module';
 
 describe('OutputParentComponent', () => {
   let component: OutputParentComponent;

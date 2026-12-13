@@ -16,3 +16,46 @@
 } @empty {
 <p>Немає даних для показу.</p>
 }
+
+<section class="lesson">
+  <h3>Як &#64;for працює в Angular</h3>
+  <p>
+    <code>&#64;for</code> — це built-in control flow, який створює embedded view для
+    кожного item collection. Він не просто викликає <code>map()</code>: Angular
+    керує DOM nodes, bindings і повторним використанням view.
+  </p>
+
+  <h4>Роль <code>track</code></h4>
+  <p>
+    <code>track item.id</code> дає кожному item стабільну identity. Angular порівнює
+    track key між попереднім і новим collection. Якщо key той самий, view можна reuse;
+    якщо key зник, view видаляється; якщо з'явився новий key, view створюється.
+  </p>
+
+  <h4>Що означають <code>$index</code> і <code>&#64;empty</code></h4>
+  <p>
+    <code>let index = $index</code> надає поточний index. <code>&#64;empty</code>
+    створює fallback view, коли collection порожній.
+  </p>
+
+  <h4>З точки зору TypeScript/JavaScript</h4>
+  <p>
+    У JS це схоже на <code>array.map()</code>, але Angular також створює view,
+    оновлює bindings і може reuse DOM. <code>track</code> — це не JavaScript
+    <code>Map</code> key, а identity для Angular view reconciliation.
+  </p>
+
+  <h4>Поширені помилки</h4>
+  <ul>
+    <li><code>track $index</code> може бути нестабільним після insert/remove.</li>
+    <li><code>track item</code> не гарантує identity після створення нового object.</li>
+    <li>Випадковий або нестабільний key вимушує Angular створювати нові views.</li>
+  </ul>
+
+  <div class="conclusion">
+    <strong>Загальний висновок:</strong> <code>&#64;for</code> рендерить collection,
+    а <code>track</code> повідомляє Angular, який item є тим самим logical item.
+    Це дозволяє ефективно reuse DOM. У JS це array iteration; у Angular це
+    reconciliation embedded views, bindings і lifecycle.
+  </div>
+</section>

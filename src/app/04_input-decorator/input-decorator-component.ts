@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TESTS } from '../000_data-test/data-test';
-import { ChildInputDecoratorComponent } from './child-input-decorator/child-input-decorator.component';
+import { ChildInputDecoratorComponent } from './child-input-decorator/child-input-decorator-component';
 
 @Component({
   selector: 'app-input-decorator',

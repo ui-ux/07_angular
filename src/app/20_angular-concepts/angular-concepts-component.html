@@ -1,0 +1,33 @@
+<section class="concepts-page">
+  <header>
+    <p class="eyebrow">Angular Concepts</p>
+    <h1>Change Detection and OnPush</h1>
+    <p>
+      This section explains how Angular tracks changes and why OnPush reduces the
+      number of checks. The examples show signals, mutable objects, and markForCheck().
+    </p>
+  </header>
+
+  <app-change-detection></app-change-detection>
+  <app-on-push></app-on-push>
+  <app-lifecycle name="Angular 21">
+    <p>Projected content for ngAfterContentInit.</p>
+  </app-lifecycle>
+
+  <article class="course-summary">
+    <h2>Interview conclusion</h2>
+    <p>
+      Change Detection synchronizes model and view. In TypeScript/JavaScript it is not
+      a proxy for every variable: Angular receives a notification and checks bindings.
+      OnPush skips a subtree until a trigger occurs: a new input reference, event,
+      signal notification, markForCheck(), or AsyncPipe. Immutable data and signals
+      make OnPush more predictable.
+    </p>
+    <p>
+      Lifecycle hooks describe creation, change detection, view/content initialization,
+      and destruction. <code>DestroyRef</code> and <code>takeUntilDestroyed()</code>
+      handle cleanup, while <code>afterNextRender()</code>/<code>afterEveryRender()</code>
+      perform DOM operations after render.
+    </p>
+  </article>
+</section>

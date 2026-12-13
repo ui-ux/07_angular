@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ProjectionCardComponent } from '../page/projection-card.component';
+import { ProjectionCardComponent } from '../page/projection-card-component';
 
 @Component({
   selector: 'app-content-projection',
