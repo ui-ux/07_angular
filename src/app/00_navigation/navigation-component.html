@@ -7,9 +7,7 @@
         routerLink="elements-model-view"
         routerLinkActive="active"
       >
-        <span>
-          {{ 'navigation.elementsModelView' | translate }}
-        </span>
+        <span> {{ 'navigation.elementsModelView' | translate }} </span>
       </button>
     </li>
     <li>
@@ -115,7 +113,7 @@
         routerLink="dependency-injection"
         routerLinkActive="active"
       >
-        <span>13.0 · Dependency Injection</span>
+        <span>Dependency Injection</span>
       </button>
     </li>
     <li>
@@ -216,6 +214,9 @@
       </button>
     </li>
     <li>
+      <hr />
+    </li>
+    <li>
       <button
         type="button"
         class="navigation-list"
@@ -229,19 +230,31 @@
       <button
         type="button"
         class="navigation-list"
+        routerLink="nested-routes/1"
+        routerLinkActive="active"
+      >
+        <span>Nested routes</span>
+      </button>
+    </li>
+    <li>
+      <button
+        type="button"
+        class="navigation-list"
         routerLink="route-loading-strategies"
         routerLinkActive="active"
       >
         <span>Route loading strategies</span>
       </button>
     </li>
+    <li>
+      <hr />
+    </li>
 
     <li>
       <button type="button" class="navigation-list" routerLink="ngrx" routerLinkActive="active">
-        <span>18.2 · NgRx basics</span>
+        <span>NgRx basics</span>
       </button>
     </li>
-
     <li>
       <button
         type="button"
@@ -249,7 +262,7 @@
         routerLink="ngrx-periodic"
         routerLinkActive="active"
       >
-        <span>18.3 · NgRx selectors and filtering</span>
+        <span>NgRx selectors and filtering</span>
       </button>
     </li>
 
@@ -260,7 +273,7 @@
         routerLink="ngrx-json"
         routerLinkActive="active"
       >
-        <span>18.4 · NgRx effects and API</span>
+        <span>NgRx effects and API</span>
       </button>
     </li>
 

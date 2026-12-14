@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { RouteParametersComponent } from './route-parameters-component';
-import { AppModule } from '../app-module';
+import { AppModule } from '../../app-module';
 
 describe('RouteParametersComponent', () => {
   let component: RouteParametersComponent;

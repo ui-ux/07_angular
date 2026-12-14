@@ -21,7 +21,6 @@ import { CustomServiceComponent } from './13_1_custom-service/custom-service-com
 import { DependencyInjectionComponent } from './13_0_dependency-injection/dependency-injection-component';
 import { AngularConceptsComponent } from './20_angular-concepts/angular-concepts-component';
 import { DirectivesComponent } from './14_directives/component/directives-component';
-
 import { UnsavedChangesComponent } from './16_can-deactivate/unsaved-changes-component';
 import { UnsavedChangesGuard } from './16_can-deactivate/unsaved-changes-guard';
 import { TemplateDirectiveFormsComponent } from './12_reactive-forms/12_1_template-driven-forms/template-driven-forms-component';
@@ -29,10 +28,11 @@ import { ReactiveFormsComponent } from './12_reactive-forms/12_2_reactive-forms/
 import { ReactiveValidationComponent } from './12_reactive-forms/12_3_reactive-validation/reactive-validation-component';
 import { ReactiveStructureComponent } from './12_reactive-forms/12_4_reactive-structure/reactive-structure-component';
 import { PageNotFoundComponent } from './01_page-not-found/page-not-found-component';
-import { RouteParametersComponent } from './17_route-parameters/route-parameters-component';
-import { RouteParametersDetailsComponent } from './17_route-parameters/route-parameters-details/route-parameters-details-component';
-import { ChildTestOneComponent } from './17_route-parameters/child-test-one/child-test-one-component';
-import { ChildTestTwoComponent } from './17_route-parameters/child-test-two/child-test-two-component';
+import { RouteParametersComponent } from './17_route-parameters/00_route-parameters/route-parameters-component';
+import { RouteParametersDetailsComponent } from './17_route-parameters/00_route-parameters/route-parameters-details/route-parameters-details-component';
+import { NestedRoutesComponent } from './17_route-parameters/01_nested-routes/nested-routes-component';
+import { ChildTestOneComponent } from './17_route-parameters/01_nested-routes/child-test-one/child-test-one-component';
+import { ChildTestTwoComponent } from './17_route-parameters/01_nested-routes/child-test-two/child-test-two-component';
 import { NgRxMainComponent } from './18_store/02_ng-rx-main/ng-rx-main-component';
 import { NgRxPeriodicComponent } from './18_store/03_ng-rx-main-periodic/ng-rx-periodic-component';
 import { NgRxJsonComponent } from './18_store/04_ng-rx-json/ng-rx-json-component';
@@ -92,6 +92,10 @@ export const routes: Routes = [
       {
         path: 'route-parameter-lessons/:id',
         component: RouteParametersDetailsComponent,
+      },
+      {
+        path: 'nested-routes/:id',
+        component: NestedRoutesComponent,
         children: [
           { path: 'test-one', component: ChildTestOneComponent },
           { path: 'test-two', component: ChildTestTwoComponent },
@@ -101,7 +105,7 @@ export const routes: Routes = [
       {
         path: 'route-loading-strategies',
         loadComponent: () =>
-          import('./17_route-parameters/route-loading-strategies/route-loading-strategies-component').then(
+          import('./17_route-parameters/02_route-loading-strategies/route-loading-strategies-component').then(
             (module) => module.RouteLoadingStrategiesComponent,
           ),
       },
@@ -117,6 +121,7 @@ export const routes: Routes = [
       // Lazy-load the Angular Features route tree when navigating to it.
       {
         path: 'angular-features',
+        data: { preload: true },
         loadChildren: () =>
           import('./19_angular-features/angular-features-routes').then(
             (module) => module.ANGULAR_FEATURES_ROUTES,

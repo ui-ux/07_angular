@@ -1,29 +1,29 @@
 <section class="di-page">
   <header>
     <p class="eyebrow">13.0 · Dependency Injection</p>
-    <h1>Як Angular створює та передає залежності</h1>
+    <h1>How Angular creates and passes dependencies</h1>
     <p>
-      Dependency Injection (DI) — це механізм, у якому Angular створює потрібний об'єкт
-      і передає його компоненту або іншому сервісу. Компонент не створює сервіс через
-      <code>new</code>.
+      Dependency Injection (DI) is a mechanism where Angular creates an object and
+      passes it to a component or another service. The component does not create the
+      service with <code>new</code>.
     </p>
   </header>
 
   <article class="card">
-    <h2>Що означає <code>providedIn: 'root'</code></h2>
+    <h2>What <code>providedIn: 'root'</code> means</h2>
     <pre><code>@Injectable({{ '{' }}
   providedIn: 'root',
 {{ '}' }})
 export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
     <p>
-      Сервіс реєструється в кореневому injector застосунку. Angular створює його лише
-      під час першого запиту, а потім повертає той самий екземпляр усім споживачам
-      цього injector-а.
+      The service is registered in the application root injector. Angular creates it
+      only on the first request and then returns the same instance to consumers of
+      that injector.
     </p>
   </article>
 
   <article class="card">
-    <h2>Два способи отримати залежність</h2>
+    <h2>Two ways to receive a dependency</h2>
     <div class="examples">
       <div>
         <h3>Constructor injection</h3>
@@ -32,7 +32,7 @@ export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
 ) {{ '{' }}{{ '}' }}</code></pre>
       </div>
       <div>
-        <h3>Функція <code>inject()</code></h3>
+        <h3>The <code>inject()</code> function</h3>
         <pre><code>private componentCounter =
   inject(ComponentCounterService);</code></pre>
       </div>
@@ -40,59 +40,111 @@ export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
   </article>
 
   <article class="card">
-    <h2>Практика: root і локальний provider</h2>
+    <h2>Practice: different provider scopes</h2>
     <p>
-      Root-сервіс зареєстрований через <code>providedIn: 'root'</code>. Компонентний
-      сервіс передано через <code>providers</code> на цьому компоненті.
+      The root service is registered through <code>providedIn: 'root'</code>. The
+      component service is passed through <code>providers</code> on this component.
+      The <code>platform</code> service belongs to the platform injector, while the
+      explicit service has no automatic <code>providedIn</code> and is added manually.
     </p>
     <div class="demo-grid">
       <section>
         <h3>RootCounterService</h3>
-        <p>Екземпляр: {{ rootInstanceId }}</p>
-        <p>Лічильник: {{ rootCount }}</p>
-        <button type="button" (click)="incrementRoot()">Збільшити root</button>
+        <p>Instance: {{ rootInstanceId }}</p>
+        <p>Count: {{ rootCount }}</p>
+        <button type="button" (click)="incrementRoot()">Increment root</button>
       </section>
       <section>
         <h3>ComponentCounterService</h3>
-        <p>Екземпляр: {{ componentInstanceId }}</p>
-        <p>Лічильник: {{ componentCount }}</p>
-        <button type="button" (click)="incrementComponent()">Збільшити local</button>
+        <p>Instance: {{ componentInstanceId }}</p>
+        <p>Count: {{ componentCount }}</p>
+        <button type="button" (click)="incrementComponent()">Increment local</button>
+      </section>
+      <section>
+        <h3>PlatformCounterService</h3>
+        <p>Instance: {{ platformInstanceId }}</p>
+        <p>Count: {{ platformCount }}</p>
+        <button type="button" (click)="incrementPlatform()">Increment platform</button>
+      </section>
+      <section>
+        <h3>ExplicitCounterService</h3>
+        <p>Instance: {{ explicitInstanceId }}</p>
+        <p>Count: {{ explicitCount }}</p>
+        <button type="button" (click)="incrementExplicit()">Increment explicit</button>
       </section>
     </div>
   </article>
 
   <article class="card">
-    <h2>Варіанти <code>providedIn</code></h2>
+    <h2><code>providedIn</code> options</h2>
     <dl>
       <dt><code>'root'</code></dt>
-      <dd>Один екземпляр у кореневому injector застосунку. Найчастіший варіант.</dd>
+      <dd>One instance in the application root injector. This is the most common option.</dd>
 
       <dt><code>'platform'</code></dt>
-      <dd>Реєстрація в platform injector для кількох Angular-застосунків на одній platform.</dd>
+      <dd>Registration in the platform injector for multiple Angular applications on one platform.</dd>
 
       <dt><code>'any'</code></dt>
       <dd>
-        Окремий екземпляр для кожного injector-а, зокрема для lazy-loaded модулів.
-        Це не гарантує один екземпляр на весь застосунок.
+        Historically, this created a separate instance for every injector.
+        In Angular 21.2 this option is deprecated, so new code should use an explicit
+        <code>providers</code> entry or <code>root</code>.
       </dd>
 
       <dt><code>null</code></dt>
       <dd>
-        Автоматична реєстрація вимкнена. Сервіс потрібно явно додати до
+        Automatic registration is disabled. The service must be added explicitly to
         <code>providers</code>.
+      </dd>
+
+      <dt>A specific NgModule type</dt>
+      <dd>
+        Historically, a service was registered in a specific module through
+        <code>providedIn: SomeModule</code>. In Angular 21.2 this option is deprecated;
+        an explicit <code>providers</code> entry is preferable for standalone applications.
       </dd>
     </dl>
   </article>
 
   <article class="card">
-    <h2>Де ще можна зареєструвати provider</h2>
+    <h2>Where else a provider can be registered</h2>
     <ul>
-      <li><code>providers: [Service]</code> у NgModule — для scope цього модуля.</li>
-      <li><code>providers: [Service]</code> у компоненті — окремий екземпляр для компонента.</li>
+      <li><code>providers: [Service]</code> in an NgModule — scoped to that module.</li>
+      <li><code>providers: [Service]</code> on a component — a separate instance for that component.</li>
       <li>
         <code>providers: [{{ '{' }} provide: Token, useValue: value {{ '}' }}]</code>
-        — підміна або власне значення.
+        — replacement or a concrete value.
+      </li>
+      <li>
+        <code>useClass</code> — replace a token with another class;
+        <code>useExisting</code> — create an alias;
+        <code>useFactory + deps</code> — create a value through a factory.
       </li>
     </ul>
+  </article>
+
+  <article class="card">
+    <h2>Provider recipes: what is provided</h2>
+    <pre><code>{{ '{' }}
+  provide: API_URL,
+  useValue: 'https://api.example.com',
+{{ '}' }}
+
+{{ '{' }}
+  provide: Logger,
+  useClass: ConsoleLogger,
+{{ '}' }}
+
+{{ '{' }}
+  provide: ApiClient,
+  useFactory: (url: string) => new ApiClient(url),
+  deps: [API_URL],
+{{ '}' }}</code></pre>
+    <p>
+      <code>providedIn</code> defines the scope of automatic registration.
+      <code>providers</code> defines how Angular creates or returns a value:
+      <code>useValue</code>, <code>useClass</code>, <code>useExisting</code>, or
+      <code>useFactory</code> with <code>deps</code>.
+    </p>
   </article>
 </section>

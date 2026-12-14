@@ -47,7 +47,7 @@ npm test -- --watch=false
 | `14_directives` | Custom attribute directives |
 | `15_content-projection` | `<ng-content>`, projection slots, and component composition |
 | `16_can-deactivate` | Route guard behavior |
-| `17_route-parameters` | URL parameters, nested routes, lazy loading, and route-loading strategies |
+| `17_route-parameters` | Split into `00_route-parameters`, `01_nested-routes`, and `02_route-loading-strategies` |
 | `18_store` | NgRx actions, reducers, selectors, effects, entity state, and store integration |
 | `19_angular-features` | Signals, standalone components, zoneless change detection, and experimental Signal Forms |
 | `20_angular-concepts` | Change Detection, OnPush, input references, signals, and `markForCheck()` |

@@ -15,7 +15,7 @@ export class RouteLoadingStrategiesComponent {
   readonly lazyRouteExample = `{
   path: 'route-loading-strategies',
   loadComponent: () =>
-    import('./17_route-parameters/route-loading-strategies/route-loading-strategies-component')
+    import('./17_route-parameters/02_route-loading-strategies/route-loading-strategies-component')
       .then(module => module.RouteLoadingStrategiesComponent),
 }`;
 
@@ -27,9 +27,10 @@ RouterModule.forRoot(routes, {
 });`;
 
   readonly selectivePreloadExample = `{
-  path: 'reports',
+  path: 'angular-features',
   loadChildren: () =>
-    import('./reports/reports-routes').then(module => module.REPORTS_ROUTES),
+    import('./19_angular-features/angular-features-routes')
+      .then(module => module.ANGULAR_FEATURES_ROUTES),
   data: { preload: true },
 }`;
 
@@ -43,7 +44,7 @@ export class SelectivePreloadingStrategy implements PreloadingStrategy {
     route: Route,
     load: () => Observable<unknown>,
   ): Observable<unknown> {
-    return route.data?.['preload'] ? load() : of(null);
+    return route.data?.['preload'] === true ? load() : of(null);
   }
 }`;
 

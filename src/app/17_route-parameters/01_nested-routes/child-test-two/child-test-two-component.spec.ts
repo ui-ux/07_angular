@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { RouteParametersDetailsComponent } from './route-parameters-details-component';
-import { AppModule } from '../../app-module';
+import { ChildTestTwoComponent } from './child-test-two-component';
+import { AppModule } from '../../../app-module';
 
-describe('RouteParametersDetailsComponent', () => {
-  let component: RouteParametersDetailsComponent;
-  let fixture: ComponentFixture<RouteParametersDetailsComponent>;
+describe('ChildTestTwoComponent', () => {
+  let component: ChildTestTwoComponent;
+  let fixture: ComponentFixture<ChildTestTwoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -13,7 +13,7 @@ describe('RouteParametersDetailsComponent', () => {
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(RouteParametersDetailsComponent);
+    fixture = TestBed.createComponent(ChildTestTwoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

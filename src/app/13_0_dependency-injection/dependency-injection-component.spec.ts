@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DependencyInjectionComponent } from './dependency-injection-component';
+import { ExplicitCounterService } from './services/explicit-counter-service';
+import { PlatformCounterService } from './services/platform-counter-service';
 import { RootCounterService } from './services/root-counter-service';
 
 describe('DependencyInjectionComponent', () => {
@@ -30,5 +32,21 @@ describe('DependencyInjectionComponent', () => {
 
     expect(component.componentCount).toBe(1);
     expect(component.componentInstanceId).toBeGreaterThan(0);
+  });
+
+  it('injects a platform-scoped service', () => {
+    const platformService = TestBed.inject(PlatformCounterService);
+
+    expect(component.platformInstanceId).toBe(platformService.instanceId);
+    component.incrementPlatform();
+    expect(component.platformCount).toBe(platformService.count);
+  });
+
+  it('uses an explicitly provided service without providedIn', () => {
+    const explicitService = fixture.debugElement.injector.get(ExplicitCounterService);
+
+    expect(component.explicitInstanceId).toBe(explicitService.instanceId);
+    component.incrementExplicit();
+    expect(component.explicitCount).toBe(explicitService.count);
   });
 });

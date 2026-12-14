@@ -1,0 +1,40 @@
+<section class="route-detail">
+  <p class="eyebrow">URL parameter: <code>:id</code></p>
+  @if (selectedLesson; as lesson) {
+  <h3>{{ lesson.name }}</h3>
+  } @else {
+  <h3>Lesson ID {{ listId }} is not in this example</h3>
+  <p>Choose an ID from the list to see a matching route parameter.</p>
+  }
+  <p class="route-url">/home/route-parameter-lessons/<code>{{ listId }}</code></p>
+
+  <div class="route-actions">
+    <button type="button" class="btn btn-primary" (click)="goPrev()" [disabled]="listId === '1'">
+      Previous lesson
+    </button>
+    <button type="button" class="btn btn-primary" (click)="goNext()" [disabled]="listId === '5'">
+      Next lesson
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="back()">Back to all examples</button>
+  </div>
+
+  <h4>Route parameter APIs</h4>
+  <p>ParamMap get: <code>{{ paramMapId }}</code></p>
+  <p>ParamMap getAll: <code>{{ paramMapAllIds.join(', ') }}</code></p>
+  <p>ParamMap has Id: <code>{{ paramMapHasId }}</code></p>
+  <p>ParamMap has Name: <code>{{ paramMapHasName }}</code></p>
+  <p>Params object value: <code>{{ paramsId }}</code></p>
+  <p>Snapshot paramMap get: <code>{{ snapshotParamMapId }}</code></p>
+
+  <pre><code>this.route.paramMap.subscribe((params: ParamMap) =&gt; {{ '{' }}
+  this.listId = params.get('id');
+{{ '}' }});
+
+this.route.params.subscribe((params: Params) =&gt; {{ '{' }}
+  const id = params['id'];
+{{ '}' }});
+
+const id = this.route.snapshot.paramMap.get('id');
+const allIds = params.getAll('id');
+const hasId = params.has('id');</code></pre>
+</section>

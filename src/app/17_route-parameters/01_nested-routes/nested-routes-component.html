@@ -1,0 +1,17 @@
+<section class="nested-routes">
+  <p class="eyebrow">Nested routes</p>
+  <h2>Parent route with child routes</h2>
+  <p>
+    This page uses the URL <code>/home/nested-routes/:id</code>. The parent
+    <code>:id</code> remains in the address while a child route is active.
+  </p>
+  <p>Current parent ID: <strong>{{ id() }}</strong></p>
+
+  <div class="route-actions">
+    <button type="button" (click)="goOne()">Open child route one</button>
+    <button type="button" (click)="goTwo()">Open child route two</button>
+    <button type="button" (click)="back()">Back to route parameter lesson</button>
+  </div>
+
+  <router-outlet></router-outlet>
+</section>

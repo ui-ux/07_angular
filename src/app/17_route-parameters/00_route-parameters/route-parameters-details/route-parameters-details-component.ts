@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, ParamMap, Router, RouterOutlet } from '@angular/router';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
 import { routeLessons } from '../00_route-parameters-data/route-parameters-data';
 import type { RouteLesson } from '../00_route-parameters-models/route-lesson-model';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-route-parameters-details',
   templateUrl: './route-parameters-details-component.html',
   styleUrl: './route-parameters-details-component.scss',
@@ -12,9 +12,37 @@ import type { RouteLesson } from '../00_route-parameters-models/route-lesson-mod
 export class RouteParametersDetailsComponent implements OnInit {
   listId: string | null = null;
   readonly lessons = routeLessons;
+  readonly paramMap = signal<ParamMap | null>(null);
+  readonly params = signal<Params | null>(null);
+
+  private readonly destroyRef = inject(DestroyRef);
 
   get selectedLesson(): RouteLesson | undefined {
     return this.lessons.find((lesson) => lesson.id === Number(this.listId));
+  }
+
+  get paramMapId(): string | null {
+    return this.paramMap()?.get('id') ?? null;
+  }
+
+  get paramMapAllIds(): readonly string[] {
+    return this.paramMap()?.getAll('id') ?? [];
+  }
+
+  get paramMapHasId(): boolean {
+    return this.paramMap()?.has('id') ?? false;
+  }
+
+  get paramMapHasName(): boolean {
+    return this.paramMap()?.has('name') ?? false;
+  }
+
+  get paramsId(): string | undefined {
+    return this.params()?.['id'];
+  }
+
+  get snapshotParamMapId(): string | null {
+    return this.route.snapshot.paramMap.get('id');
   }
 
   constructor(
@@ -23,13 +51,15 @@ export class RouteParametersDetailsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log('RouteParametersDetailsComponent initialized');
-    // let id = this.route.snapshot.paramMap.get('id');
-    // this.listId = id;
-    this.route.paramMap.subscribe((params: ParamMap) => {
-      this.listId = params.get('id');
-      console.log('RouteParametersDetailsComponent initialized');
-      console.log(this.listId);
+    this.route.paramMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((paramMap: ParamMap) => {
+        this.paramMap.set(paramMap);
+        this.listId = paramMap.get('id');
+      });
+
+    this.route.params.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params: Params) => {
+      this.params.set(params);
     });
   }
 
@@ -51,13 +81,5 @@ export class RouteParametersDetailsComponent implements OnInit {
 
   back() {
     this.router.navigate(['home/route-parameter-lessons']);
-  }
-
-  goOne() {
-    this.router.navigate(['test-one'], { relativeTo: this.route });
-  }
-
-  goTwo() {
-    this.router.navigate(['test-two'], { relativeTo: this.route });
   }
 }

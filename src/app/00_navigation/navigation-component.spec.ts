@@ -29,6 +29,7 @@ describe('NavigationComponent', () => {
     expect(links).toContain('directives');
     expect(links).toContain('content-projection');
     expect(links).toContain('unsaved-changes');
+    expect(links).toContain('nested-routes/1');
     expect(links).toContain('angular-concepts');
     expect(links).toContain('angular-features');
     expect(links).not.toContain('concepts');
