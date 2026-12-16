@@ -4,7 +4,7 @@ import { AuthGuard } from './13_client/guards/auth-guard';
 import { HomeComponent } from './00_home/home-component';
 import { ElementsModelViewComponent } from './02_elements-model-view/elements-model-view-component';
 import { EventComponent } from './03_event/event-component';
-import { OutputParentComponent } from './05_output-parent/output-parent-component';
+import { OutputParentComponent } from './05_00_output-parent/output-parent-component';
 import { ForParentComponent } from './06_for-parent/for-parent-component';
 import { IfElementComponent } from './07_if-element/if-element-component';
 import { NgClassComponent } from './08_ng-class/ng-class-component';
@@ -41,6 +41,7 @@ import { StoreModulePageComponent } from './18_store/01_store-module-page/store-
 import { NgrxEntityComponent } from './18_store/05_ngrx-entity/ngrx-entity-component';
 import { InputDecoratorComponent } from './04_input-decorator/input-decorator-component';
 import { ContentProjectionComponent } from './15_content-projection/component/content-projection-component';
+import { ViewChildComponent } from './05_01_view-child/view-child-component';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -55,6 +56,7 @@ export const routes: Routes = [
       { path: 'event', component: EventComponent },
       { path: 'input-decorator', component: InputDecoratorComponent },
       { path: 'output-parent', component: OutputParentComponent },
+      { path: 'view-child', component: ViewChildComponent },
       { path: 'for-parent', component: ForParentComponent },
       { path: 'if-element', component: IfElementComponent },
       { path: 'ng-class', component: NgClassComponent },

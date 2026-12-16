@@ -26,6 +26,8 @@ describe('NavigationComponent', () => {
     expect(navigation.getAttribute('aria-label')).toBe('Навігація за навчальними розділами');
     expect(links).toContain('reactive-structure');
     expect(links).toContain('client-delete-post');
+    expect(links).toContain('output-parent');
+    expect(links).toContain('view-child');
     expect(links).toContain('directives');
     expect(links).toContain('content-projection');
     expect(links).toContain('unsaved-changes');

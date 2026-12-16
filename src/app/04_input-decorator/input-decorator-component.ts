@@ -8,12 +8,12 @@ import { ChildInputDecoratorComponent } from './child-input-decorator/child-inpu
   templateUrl: './input-decorator-component.html',
 })
 export class InputDecoratorComponent {
-  readonly testData1 = TESTS[0];
+  readonly regularTitle = TESTS[0];
   readonly testData2 = TESTS[1];
   readonly testData3 = TESTS[2];
-  readonly signalTitle = signal(TESTS[0]);
+  readonly signalTitle = signal(this.regularTitle);
 
-  changeSignalTitle(): void {
-    this.signalTitle.set(this.signalTitle() === TESTS[0] ? TESTS[1] : TESTS[0]);
+  setSignalTitleToSecondTest(): void {
+    this.signalTitle.set(this.testData2);
   }
 }

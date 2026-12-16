@@ -33,5 +33,10 @@ describe('InputDecoratorComponent', () => {
 
     expect(child.textContent).toContain('Regular @Input(): Test name 1');
     expect(child.textContent).toContain('Signal input(): Test name 2');
+
+    button.click();
+    fixture.detectChanges();
+
+    expect(child.textContent).toContain('Signal input(): Test name 2');
   });
 });

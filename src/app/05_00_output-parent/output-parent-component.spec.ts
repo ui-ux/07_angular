@@ -22,9 +22,8 @@ describe('OutputParentComponent', () => {
   });
 
   it('receives the child output in a regular component property', () => {
-    const buttons: NodeListOf<HTMLButtonElement> =
-      fixture.nativeElement.querySelectorAll('child-output-parent button');
-    const button = buttons[1];
+    const button: HTMLButtonElement =
+      fixture.nativeElement.querySelector('child-output-parent button');
     button.click();
     fixture.detectChanges();
 
