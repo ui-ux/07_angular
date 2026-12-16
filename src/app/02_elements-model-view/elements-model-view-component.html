@@ -1,8 +1,5 @@
 <section class="elements-model-view page-card" aria-label="Elements model view examples">
-  <p>
-    A standard property is suitable for static data. A signal notifies Angular about changes, while
-    `computed` automatically updates the name length.
-  </p>
+  <p>Interpolation, property binding, two-way binding, Signal, and computed in one example.</p>
   <div class="table-container">
     <table class="model-view-table">
       <thead>
@@ -14,30 +11,54 @@
       <tbody>
         <tr>
           <td>
+            <strong>Interpolation</strong>
             <code ngNonBindable>{{ name }}</code>
           </td>
           <td>{{ name }}</td>
         </tr>
         <tr>
           <td>
-            <code ngNonBindable>{{ person.name }}</code>
+            <strong>Property binding</strong>
+            <code ngNonBindable> {{ person.name }} </code>
           </td>
-          <td>{{ person.name }}</td>
+          <td>
+            <input type="text" [value]="person.name" readonly />
+          </td>
         </tr>
         <tr>
           <td>
-            <code ngNonBindable>{{ signalPerson().name }}; computed: signalPersonNameLength()</code>
+            <strong>Two-way binding and Signals</strong>
+            <code ngNonBindable>
+              signalPerson().name; computedPerson().name; computed: computedPersonNameLength()
+            </code>
           </td>
           <td>
             <label>
-              Signal name
+              Signal + update()
               <input
+                id="signal-name-update"
                 type="text"
                 [ngModel]="signalPerson().name"
                 (ngModelChange)="updateSignalPersonName($event)"
               />
             </label>
-            <p>Name length updates automatically: {{ signalPersonNameLength() }}</p>
+            <p>{{signalPerson().name}}</p>
+            <hr />
+            <label>
+              Computed source
+              <input
+                id="computed-name-update"
+                type="text"
+                [ngModel]="computedPerson().name"
+                (ngModelChange)="updateComputedPersonName($event)"
+              />
+            </label>
+            <p>{{computedPerson().name}}</p>
+            <hr />
+            <p>
+              Computed name length:
+              <strong id="computed-name-length">{{ computedPersonNameLength() }}</strong>
+            </p>
           </td>
         </tr>
       </tbody>

@@ -6,8 +6,9 @@ import { Component, computed, signal } from '@angular/core';
   styleUrl: './event-component.scss',
 })
 export class EventComponent {
-  standardName = 'Name Person';
-  standardMessage = '';
+  plainName = 'Name Person';
+  plainMessage = '';
+
   readonly signalName = signal('Name Person');
   readonly signalNameLength = computed(() => this.signalName().length);
   readonly signalNameStatus = computed(() =>
@@ -15,20 +16,22 @@ export class EventComponent {
   );
   readonly signalMessage = signal('');
 
-  onStandardInput(event: Event): void {
+  onPlainInput(event: Event): void {
+    console.log(event);
     if (event.target instanceof HTMLInputElement) {
-      this.standardName = event.target.value;
+      this.plainName = event.target.value;
     }
   }
 
-  onStandardClick(): void {
-    this.standardMessage = `Clicked for ${this.standardName}`;
+  onPlainClick(): void {
+    this.plainMessage = `Clicked for ${this.plainName}`;
   }
 
-  onStandardEnter(value: string): void {
-    this.standardMessage = `Enter pressed for ${value}`;
+  onPlainEnter(value: string): void {
+    this.plainMessage = `Enter pressed for ${value}`;
   }
 
+  // Signal version
   onSignalInput(value: string): void {
     this.signalName.set(value);
   }

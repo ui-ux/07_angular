@@ -1,32 +1,29 @@
 <section class="page-card" aria-labelledby="event-title">
-  <h1 id="event-title">Events: standard property and signal</h1>
-  <p>
-    Both examples handle the same events. In the signal example, derived values update
-    automatically.
-  </p>
+  <article class="event-example" aria-labelledby="plain-title">
+    <h2 id="plain-title">1. Without Signal: standard property</h2>
+    <p><strong>Property binding:</strong> <code> [value] </code></p>
+    <p><strong>Event binding:</strong> <code> (input) </code> and <code> (keyup.enter) </code></p>
+    <p>Person name: <strong>{{ plainName }}</strong></p>
 
-  <article class="event-example" aria-labelledby="standard-title">
-    <h2 id="standard-title">1. Standard property</h2>
-    <p>Person name: <strong>{{ standardName }}</strong></p>
-
-    <label for="standard-name">Edit name and press Enter</label>
+    <label for="plain-name">Edit name and press Enter</label>
     <input
-      #standardInput
-      id="standard-name"
+      #plainInput
+      id="plain-name"
       type="text"
-      [value]="standardName"
-      (input)="onStandardInput($event)"
-      (keyup.enter)="onStandardEnter(standardInput.value)"
+      [value]="plainName"
+      (input)="onPlainInput($event)"
+      (keyup.enter)="onPlainEnter(plainInput.value)"
     />
 
     <div class="actions">
-      <button type="button" (click)="onStandardClick()">Click</button>
-      <p class="event-message" aria-live="polite">{{ standardMessage }}</p>
+      <button type="button" (click)="onPlainClick()">Click</button>
+      <p class="event-message" aria-live="polite">{{ plainMessage }}</p>
     </div>
   </article>
 
   <article class="event-example" aria-labelledby="signal-title">
-    <h2 id="signal-title">2. Signal</h2>
+    <h2 id="signal-title">2. With Signal</h2>
+    <p><strong>Signal + event binding:</strong> <code>set()</code> updates the view.</p>
     <p>Person name: <strong>{{ signalName() }}</strong></p>
     <p>Name length: {{ signalNameLength() }}</p>
     <p>Name status: {{ signalNameStatus() }}</p>

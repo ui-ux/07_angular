@@ -21,11 +21,11 @@ describe('EventComponent', () => {
   });
 
   it('updates the standard property on input', () => {
-    const input: HTMLInputElement = fixture.nativeElement.querySelector('#standard-name');
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#plain-name');
     input.value = 'Ada';
     input.dispatchEvent(new Event('input', { bubbles: true }));
 
-    expect(component.standardName).toBe('Ada');
+    expect(component.plainName).toBe('Ada');
   });
 
   it('updates the signal on input', () => {
@@ -51,7 +51,7 @@ describe('EventComponent', () => {
     );
     button.click();
 
-    expect(component.standardMessage).toBe('Clicked for Name Person');
+    expect(component.plainMessage).toBe('Clicked for Name Person');
   });
 
   it('shows the signal message beside its button', () => {
