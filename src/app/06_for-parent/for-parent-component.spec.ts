@@ -21,26 +21,40 @@ describe('ForParentComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('renders each item and adds an item when the signal changes', () => {
-    expect(fixture.nativeElement.querySelectorAll('section:not(.lesson)').length).toBe(3);
-
-    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
-    button.click();
+  it('renders and updates the regular array without signals', () => {
+    expect(component.regularItems).toHaveLength(3);
+    const buttons = fixture.nativeElement.querySelectorAll(
+      'button',
+    ) as NodeListOf<HTMLButtonElement>;
+    buttons[0].click();
     fixture.detectChanges();
 
-    expect(component.testData()).toHaveLength(4);
+    expect(component.regularItems).toHaveLength(4);
     expect(fixture.nativeElement.textContent).toContain('New item');
   });
 
-  it('shows the empty-list branch', () => {
-    expect(fixture.nativeElement.textContent).toContain('Немає даних для показу.');
+  it('renders and updates the signal list', () => {
+    expect(component.signalItems()).toHaveLength(3);
+    const buttons = fixture.nativeElement.querySelectorAll(
+      'button',
+    ) as NodeListOf<HTMLButtonElement>;
+    buttons[1].click();
+    fixture.detectChanges();
+
+    expect(component.signalItems()).toHaveLength(4);
   });
 
-  it('explains track and the TypeScript/JavaScript behavior', () => {
+  it('shows the empty-list branch', () => {
+    component.regularItems = [];
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('No items.');
+  });
+
+  it('explains track and @empty', () => {
     const text = fixture.nativeElement.textContent as string;
 
     expect(text).toContain('track item.id');
-    expect(text).toContain('TypeScript/JavaScript');
-    expect(text).toContain('Загальний висновок');
+    expect(text).toContain('@empty');
   });
 });

@@ -11,13 +11,21 @@ interface ForItem {
   templateUrl: './for-parent-component.html',
 })
 export class ForParentComponent {
-  readonly testData = signal<ForItem[]>(TESTS);
-  readonly emptyData = signal<ForItem[]>([]);
+  regularItems: ForItem[] = [...TESTS];
+  readonly signalItems = signal<ForItem[]>([...TESTS]);
 
-  addItem(): void {
-    this.testData.update((items) => [
-      ...items,
-      { id: Math.max(0, ...items.map((item) => item.id)) + 1, name: 'New item' },
-    ]);
+  addRegularItem(): void {
+    this.regularItems = [...this.regularItems, this.createNewItem(this.regularItems)];
+  }
+
+  addSignalItem(): void {
+    this.signalItems.update((items) => [...items, this.createNewItem(items)]);
+  }
+
+  private createNewItem(items: ForItem[]): ForItem {
+    return {
+      id: Math.max(0, ...items.map((item) => item.id)) + 1,
+      name: 'New item',
+    };
   }
 }
