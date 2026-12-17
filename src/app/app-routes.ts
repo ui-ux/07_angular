@@ -5,7 +5,7 @@ import { HomeComponent } from './00_home/home-component';
 import { ElementsModelViewComponent } from './02_elements-model-view/elements-model-view-component';
 import { EventComponent } from './03_event/event-component';
 import { OutputParentComponent } from './05_00_output-parent/output-parent-component';
-import { ForParentComponent } from './06_for-parent/for-parent-component';
+import { ForParentComponent } from './06_for/for-parent-component';
 import { IfElementComponent } from './07_if-element/if-element-component';
 import { NgClassComponent } from './08_ng-class/ng-class-component';
 import { NgStyleComponent } from './09_ng-style/ng-style-component';
