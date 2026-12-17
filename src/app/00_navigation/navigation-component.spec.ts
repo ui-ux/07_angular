@@ -23,7 +23,7 @@ describe('NavigationComponent', () => {
       navigation.querySelectorAll<HTMLButtonElement>('button[routerLink]'),
     ).map((button) => button.getAttribute('routerLink'));
 
-    expect(navigation.getAttribute('aria-label')).toBe('Навігація за навчальними розділами');
+    expect(navigation.getAttribute('aria-label')).toBe('Learning section navigation');
     expect(links).toContain('reactive-structure');
     expect(links).toContain('client-delete-post');
     expect(links).toContain('output-parent');

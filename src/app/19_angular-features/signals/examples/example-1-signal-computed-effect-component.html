@@ -1,6 +1,6 @@
 <section class="page-card">
   <h2>1. Signal → Computed → Effect</h2>
-  <p>Один signal задає похідне значення, а effect реагує на його зміни.</p>
+  <p>A signal stores a value, computed derives a value, and effect runs when dependencies change.</p>
   <pre>
 count = signal(0);
 doubleCount = computed(() => count() * 2);

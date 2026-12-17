@@ -27,6 +27,6 @@ describe('SwitchComponent', () => {
     fixture.detectChanges();
 
     expect(component.current).toBe('dos');
-    expect(fixture.nativeElement.textContent).toContain('Ви обрали dos.');
+    expect(fixture.nativeElement.textContent).toContain('You selected dos.');
   });
 });
