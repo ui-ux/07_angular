@@ -23,10 +23,10 @@ import { AngularConceptsComponent } from './20_angular-concepts/angular-concepts
 import { DirectivesComponent } from './14_directives/component/directives-component';
 import { UnsavedChangesComponent } from './16_can-deactivate/unsaved-changes-component';
 import { UnsavedChangesGuard } from './16_can-deactivate/unsaved-changes-guard';
-import { TemplateDirectiveFormsComponent } from './12_reactive-forms/12_1_template-driven-forms/template-driven-forms-component';
-import { ReactiveFormsComponent } from './12_reactive-forms/12_2_reactive-forms/reactive-forms-component';
-import { ReactiveValidationComponent } from './12_reactive-forms/12_3_reactive-validation/reactive-validation-component';
-import { ReactiveStructureComponent } from './12_reactive-forms/12_4_reactive-structure/reactive-structure-component';
+import { TemplateDirectiveFormsComponent } from './12_forms/12_1_template-driven-forms/template-driven-forms-component';
+import { ReactiveFormsComponent } from './12_forms/12_2_reactive-forms/reactive-forms-component';
+import { ReactiveValidationComponent } from './12_forms/12_3_reactive-validation/reactive-validation-component';
+import { ReactiveGroupsArraysComponent } from './12_forms/12_4_reactive-groups-arrays/reactive-groups-arrays-component';
 import { PageNotFoundComponent } from './01_page-not-found/page-not-found-component';
 import { RouteParametersComponent } from './17_route-parameters/00_route-parameters/route-parameters-component';
 import { RouteParametersDetailsComponent } from './17_route-parameters/00_route-parameters/route-parameters-details/route-parameters-details-component';
@@ -42,6 +42,9 @@ import { NgrxEntityComponent } from './18_store/05_ngrx-entity/ngrx-entity-compo
 import { InputDecoratorComponent } from './04_input-decorator/input-decorator-component';
 import { ContentProjectionComponent } from './15_content-projection/component/content-projection-component';
 import { ViewChildComponent } from './05_01_view-child/view-child-component';
+import { SignalFormsComponent } from './12_forms/12_5_signal-forms/signal-forms-component';
+import { ReactiveChangeStreamsComponent } from './12_forms/12_6_reactive-change-streams/reactive-change-streams-component';
+import { FormArrayMethodsComponent } from './12_forms/12_7_form-array-methods/form-array-methods-component';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -85,7 +88,10 @@ export const routes: Routes = [
       { path: 'template-driven-forms', component: TemplateDirectiveFormsComponent },
       { path: 'reactive-forms', component: ReactiveFormsComponent },
       { path: 'reactive-validation', component: ReactiveValidationComponent },
-      { path: 'reactive-structure', component: ReactiveStructureComponent },
+      { path: 'reactive-groups-arrays', component: ReactiveGroupsArraysComponent },
+      { path: 'signal-forms', component: SignalFormsComponent },
+      { path: 'reactive-change-streams', component: ReactiveChangeStreamsComponent },
+      { path: 'form-array-methods', component: FormArrayMethodsComponent },
       {
         path: 'route-parameter-lessons',
         component: RouteParametersComponent,

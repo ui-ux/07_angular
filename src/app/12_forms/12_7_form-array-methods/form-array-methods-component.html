@@ -1,0 +1,24 @@
+<section class="page-card">
+  <p class="eyebrow">FormArray methods</p>
+  <h2>Simple FormArray operations</h2>
+
+  <div>
+    <button type="button" (click)="push()">push()</button>
+    <button type="button" (click)="removeAt()">removeAt()</button>
+    <button type="button" (click)="at()">at(0)</button>
+    <button type="button" (click)="insert()">insert(0)</button>
+    <button type="button" (click)="clear()">clear()</button>
+  </div>
+
+  <p>length: {{ names.length }}</p>
+  <p>at(0) value: {{ selectedValue || 'No control selected.' }}</p>
+
+  @for (control of names.controls; track $index; let i = $index) {
+  <label [for]="'form-array-name-' + i">
+    Name {{ i + 1 }}
+    <input [id]="'form-array-name-' + i" type="text" [formControl]="control" />
+  </label>
+  } @empty {
+  <p>No controls.</p>
+  }
+</section>

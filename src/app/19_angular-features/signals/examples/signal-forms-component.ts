@@ -22,7 +22,7 @@ export class SignalFormsComponent {
     age: 18,
   });
 
-  readonly registrationForm = form(this.model, schema => {
+  readonly registrationForm = form(this.model, (schema) => {
     required(schema.email, { message: 'Email is required' });
     email(schema.email, { message: 'Enter a valid email' });
     required(schema.password, { message: 'Password is required' });

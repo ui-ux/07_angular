@@ -1,6 +1,6 @@
 <section class="page-card">
   <p class="eyebrow">Reactive forms</p>
-  <h2>Reactive form basics</h2>
+  <h2>Reactive form basics: FormBuilder</h2>
   <p>
     The form model is created in TypeScript. Validators and values are explicit, and the template
     connects each input with <code>formControlName</code>.
@@ -51,4 +51,48 @@
       <p>Submitted value: {{ submittedUser | json }}</p>
     }
   </div>
+</section>
+
+<section class="page-card">
+  <h2>Reactive form basics: FormControl</h2>
+  <p>
+    This simpler example creates controls directly with <code>new FormControl()</code>. Inputs are
+    connected with <code>[formControl]</code>.
+  </p>
+
+  <form (ngSubmit)="onDirectSubmit()">
+    <div class="form-group">
+      <label for="direct-user-name">Username</label>
+      <input
+        id="direct-user-name"
+        type="text"
+        [formControl]="directUserName"
+        [class.is-invalid]="directUserName.invalid && directUserName.touched"
+      />
+      @if (directUserName.invalid && directUserName.touched) {
+        <small class="error" role="alert">Enter at least 3 characters.</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="direct-email">Email</label>
+      <input
+        id="direct-email"
+        type="email"
+        [formControl]="directEmail"
+        [class.is-invalid]="directEmail.invalid && directEmail.touched"
+      />
+      @if (directEmail.invalid && directEmail.touched) {
+        <small class="error" role="alert">Enter a valid email address.</small>
+      }
+    </div>
+
+    <button type="submit">Register</button>
+  </form>
+
+  @if (directSubmittedUser) {
+    <div class="result" aria-live="polite">
+      <p>Submitted value: {{ directSubmittedUser }}</p>
+    </div>
+  }
 </section>

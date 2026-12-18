@@ -1,18 +1,18 @@
 import { FormControl } from '@angular/forms';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ReactiveStructureComponent } from './reactive-structure-component';
+import { ReactiveGroupsArraysComponent } from './reactive-groups-arrays-component';
 
-describe('ReactiveStructureComponent', () => {
-  let component: ReactiveStructureComponent;
-  let fixture: ComponentFixture<ReactiveStructureComponent>;
+describe('ReactiveGroupsArraysComponent', () => {
+  let component: ReactiveGroupsArraysComponent;
+  let fixture: ComponentFixture<ReactiveGroupsArraysComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ReactiveStructureComponent],
+      imports: [ReactiveGroupsArraysComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ReactiveStructureComponent);
+    fixture = TestBed.createComponent(ReactiveGroupsArraysComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

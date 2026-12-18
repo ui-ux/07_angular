@@ -1,0 +1,54 @@
+<section class="page-card">
+  <p class="eyebrow">Experimental</p>
+  <h2>Signal Forms</h2>
+  <p>
+    Signal Forms use a signal as the data model and <code>[formField]</code> to bind it to HTML
+    controls.
+  </p>
+
+  <form (submit)="$event.preventDefault(); submit()">
+    <label>
+      Email
+      <input type="email" [formField]="registrationForm.email" />
+    </label>
+    @if (registrationForm.email().touched() && registrationForm.email().invalid()) {
+    <p class="error">{{ registrationForm.email().errors()[0]?.message }}</p>
+    }
+
+    <label>
+      Password
+      <input type="password" [formField]="registrationForm.password" />
+    </label>
+    @if (registrationForm.password().touched() && registrationForm.password().invalid()) {
+    <p class="error">{{ registrationForm.password().errors()[0]?.message }}</p>
+    }
+
+    <label>
+      Age
+      <input type="number" [formField]="registrationForm.age" />
+    </label>
+
+    <div class="demo">
+      <button type="submit">Submit</button>
+      <button type="button" class="secondary" (click)="reset()">Reset</button>
+    </div>
+  </form>
+
+  <div class="result" aria-live="polite">
+    <p>Model: {{ model() | json }}</p>
+    <p>Form valid: {{ registrationForm().valid() }}</p>
+    <p>Submitted: {{ submitted() | json }}</p>
+  </div>
+
+  <article class="conclusion">
+    <h3>Summary</h3>
+    <p>
+      Signal Forms are an experimental Angular 21 API where the model signal is the source of truth.
+      <code>form()</code> creates a FieldTree, and <code>[formField]</code> binds a field to the
+      DOM. Update values with signal APIs such as <code>model.set()</code> and
+      <code>value.set()</code>; read validation state with <code>valid()</code> and
+      <code>touched()</code>. Check API stability before production use; choose Reactive Forms when
+      long-term backward compatibility is required.
+    </p>
+  </article>
+</section>

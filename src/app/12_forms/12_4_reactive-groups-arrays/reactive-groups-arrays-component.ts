@@ -4,11 +4,11 @@ import { FormArray, FormBuilder, FormControl, ReactiveFormsModule } from '@angul
 
 @Component({
   standalone: true,
-  selector: 'app-reactive-structure',
-  templateUrl: './reactive-structure-component.html',
+  selector: 'app-reactive-groups-arrays',
+  templateUrl: './reactive-groups-arrays-component.html',
   imports: [ReactiveFormsModule, JsonPipe],
 })
-export class ReactiveStructureComponent {
+export class ReactiveGroupsArraysComponent {
   private fb = inject(FormBuilder);
   form = this.fb.nonNullable.group({
     address: this.fb.nonNullable.group({

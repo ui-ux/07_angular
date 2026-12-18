@@ -24,7 +24,10 @@ describe('NavigationComponent', () => {
     ).map((button) => button.getAttribute('routerLink'));
 
     expect(navigation.getAttribute('aria-label')).toBe('Learning section navigation');
-    expect(links).toContain('reactive-structure');
+    expect(links).toContain('reactive-groups-arrays');
+    expect(links).toContain('signal-forms');
+    expect(links).toContain('reactive-change-streams');
+    expect(links).toContain('form-array-methods');
     expect(links).toContain('client-delete-post');
     expect(links).toContain('output-parent');
     expect(links).toContain('view-child');

@@ -47,4 +47,18 @@ describe('ReactiveFormsComponent', () => {
 
     expect(component.submittedUser).toEqual({ userName: 'Ada', email: 'ada@example.com' });
   });
+
+  it('creates and submits controls directly with FormControl', () => {
+    component.onDirectSubmit();
+    expect(component.directUserName.touched).toBe(true);
+    expect(component.directSubmittedUser).toBe('');
+
+    component.directUserName.setValue('Ada');
+    component.directEmail.setValue('ada@example.com');
+    component.onDirectSubmit();
+
+    expect(component.directSubmittedUser).toBe(
+      'Username: Ada, Email: ada@example.com',
+    );
+  });
 });

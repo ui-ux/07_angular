@@ -1,6 +1,6 @@
 import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-reactive-forms',
@@ -14,6 +14,13 @@ export class ReactiveFormsComponent {
     email: ['', [Validators.required, Validators.email]],
   });
   submittedUser: { userName: string; email: string } | null = null;
+
+  readonly directUserName = new FormControl('', [
+    Validators.required,
+    Validators.minLength(3),
+  ]);
+  readonly directEmail = new FormControl('', [Validators.required, Validators.email]);
+  directSubmittedUser = '';
 
   get userNameHasVisibleError(): boolean {
     const control = this.registrationForm.controls.userName;
@@ -32,5 +39,17 @@ export class ReactiveFormsComponent {
     }
 
     this.submittedUser = this.registrationForm.getRawValue();
+  }
+
+  onDirectSubmit(): void {
+    if (this.directUserName.invalid || this.directEmail.invalid) {
+      this.directUserName.markAsTouched();
+      this.directEmail.markAsTouched();
+      this.directSubmittedUser = '';
+      return;
+    }
+
+    this.directSubmittedUser =
+      `Username: ${this.directUserName.value ?? ''}, Email: ${this.directEmail.value ?? ''}`;
   }
 }

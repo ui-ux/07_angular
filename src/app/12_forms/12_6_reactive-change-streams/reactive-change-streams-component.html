@@ -1,0 +1,36 @@
+<section class="page-card">
+  <p class="eyebrow">Reactive change streams</p>
+  <h2>valueChanges and statusChanges</h2>
+  <p>
+    <code>valueChanges</code> emits values. <code>statusChanges</code> emits validation status such
+    as <code>INVALID</code> or <code>VALID</code>.
+  </p>
+
+  <label for="change-stream-name">Name</label>
+  <input
+    id="change-stream-name"
+    type="text"
+    [formControl]="name"
+    placeholder="Enter at least 3 characters"
+  />
+  <button type="button" (click)="reset()">Reset</button>
+
+  <div class="result" aria-live="polite">
+    <p>Current value: {{ name.value ?? '' }}</p>
+    <p>Current status: {{ name.status }}</p>
+
+    <h3>valueChanges</h3>
+    @for (value of valueChanges; track $index) {
+    <p>{{ value || '(empty)' }}</p>
+    } @empty {
+    <p>No value changes.</p>
+    }
+
+    <h3>statusChanges</h3>
+    @for (status of statusChanges; track $index) {
+    <p>{{ status }}</p>
+    } @empty {
+    <p>No status changes.</p>
+    }
+  </div>
+</section>
