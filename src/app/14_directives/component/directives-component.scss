@@ -21,4 +21,22 @@
   p {
     margin: 0;
   }
+
+  ::ng-deep .app-highlight-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: #fff;
+    color: #2563eb;
+    font-size: 12px;
+  }
+
+  ::ng-deep .app-highlight-active .app-highlight-icon,
+  ::ng-deep .custom-highlight-active .app-highlight-icon {
+    background: #2563eb;
+    color: #fff;
+  }
 }
