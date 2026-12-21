@@ -1,5 +1,5 @@
 <section class="page-card">
-  <p class="eyebrow">HttpClient __ DELETE</p>
+  <p class="eyebrow">HttpClient - DELETE</p>
   <h2>Delete one post</h2>
   <p>The service sends a DELETE request to <code>/posts/:id</code>.</p>
 
@@ -16,9 +16,8 @@
   </form>
 
   @if (error; as message) {
-    <p role="alert">{{ message }}</p>
-  }
-  @if (statusMessage; as message) {
-    <p role="status">{{ message }}</p>
+  <p role="alert">{{ message }}</p>
+  } @if (statusMessage; as message) {
+  <p role="status">{{ message }}</p>
   }
 </section>

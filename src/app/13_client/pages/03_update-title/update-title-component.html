@@ -1,5 +1,5 @@
 <section class="page-card">
-  <p class="eyebrow">HttpClient __ PUT</p>
+  <p class="eyebrow">HttpClient - PUT</p>
   <h2>Update one post title</h2>
   <p>The request sends a title object to <code>/api/posts/:id</code>.</p>
 
@@ -22,9 +22,8 @@
   </form>
 
   @if (error; as message) {
-    <p role="alert">{{ message }}</p>
-  }
-  @if (updatedPost; as post) {
-    <p role="status">Updated post {{ post.id }}: {{ post.title }}</p>
+  <p role="alert">{{ message }}</p>
+  } @if (updatedPost; as post) {
+  <p role="status">Updated post {{ post.id }}: {{ post.title }}</p>
   }
 </section>

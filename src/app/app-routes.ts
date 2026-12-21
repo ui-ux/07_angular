@@ -12,12 +12,13 @@ import { NgStyleComponent } from './09_ng-style/ng-style-component';
 import { SwitchComponent } from './10_switch/switch-component';
 import { PipesComponent } from './11_pipes/pipes-component';
 import { ClientComponent } from './13_client/pages/00_client/client-component';
-import { PagedListComponent } from './13_client/pages/01_paged-list/paged-list-component';
+import { PagedListBasicComponent } from './13_client/pages/01_00_paged-list-basic/paged-list-basic-component';
+import { PagedListComponent } from './13_client/pages/01_01_paged-list/paged-list-component';
+import { CreatePostComponent } from './13_client/pages/02_00_create-post/create-post-component';
 import { UpdateTitleComponent } from './13_client/pages/03_update-title/update-title-component';
 import { UpdateAllTitlesComponent } from './13_client/pages/04_update-all-titles/update-all-titles-component';
-import { PostByIdComponent } from './13_client/pages/02_post-by-id/post-by-id-component';
+import { PostByIdComponent } from './13_client/pages/02_01_post-by-id/post-by-id-component';
 import { DeletePostComponent } from './13_client/pages/05_delete-post/delete-post-component';
-import { CustomServiceComponent } from './13_1_custom-service/custom-service-component';
 import { DependencyInjectionComponent } from './13_0_dependency-injection/dependency-injection-component';
 import { AngularConceptsComponent } from './20_angular-concepts/angular-concepts-component';
 import { DirectivesComponent } from './14_directives/component/directives-component';
@@ -67,7 +68,9 @@ export const routes: Routes = [
       { path: 'switch', component: SwitchComponent },
       { path: 'pipes', component: PipesComponent },
       { path: 'client', component: ClientComponent },
+      { path: 'client-paged-basic', component: PagedListBasicComponent },
       { path: 'client-paged', component: PagedListComponent },
+      { path: 'client-create-post', component: CreatePostComponent },
       { path: 'client-update-title', component: UpdateTitleComponent },
       { path: 'client-update-all-titles', component: UpdateAllTitlesComponent },
       { path: 'client-post-by-id', component: PostByIdComponent },
@@ -79,7 +82,6 @@ export const routes: Routes = [
         component: UnsavedChangesComponent,
         canDeactivate: [UnsavedChangesGuard],
       },
-      { path: 'custom-service', component: CustomServiceComponent },
       {
         path: 'dependency-injection',
         component: DependencyInjectionComponent,

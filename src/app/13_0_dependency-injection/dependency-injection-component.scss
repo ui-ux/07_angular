@@ -30,12 +30,17 @@
   gap: 1rem;
 }
 
-pre {
+.di-page pre {
   overflow-x: auto;
   padding: 1rem;
   border-radius: 8px;
-  background: #18181b;
-  color: #f4f4f5;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.di-page pre code {
+  color: #1e293b;
 }
 
 dt {

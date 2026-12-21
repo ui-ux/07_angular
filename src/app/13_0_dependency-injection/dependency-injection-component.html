@@ -1,11 +1,10 @@
 <section class="di-page">
   <header>
-    <p class="eyebrow">13.0 · Dependency Injection</p>
+    <p class="eyebrow">Dependency Injection</p>
     <h1>How Angular creates and passes dependencies</h1>
     <p>
-      Dependency Injection (DI) is a mechanism where Angular creates an object and
-      passes it to a component or another service. The component does not create the
-      service with <code>new</code>.
+      Dependency Injection (DI) is a mechanism where Angular creates an object and passes it to a
+      component or another service. The component does not create the service with <code>new</code>.
     </p>
   </header>
 
@@ -16,9 +15,8 @@
 {{ '}' }})
 export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
     <p>
-      The service is registered in the application root injector. Angular creates it
-      only on the first request and then returns the same instance to consumers of
-      that injector.
+      The service is registered in the application root injector. Angular creates it only on the
+      first request and then returns the same instance to consumers of that injector.
     </p>
   </article>
 
@@ -42,10 +40,10 @@ export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
   <article class="card">
     <h2>Practice: different provider scopes</h2>
     <p>
-      The root service is registered through <code>providedIn: 'root'</code>. The
-      component service is passed through <code>providers</code> on this component.
-      The <code>platform</code> service belongs to the platform injector, while the
-      explicit service has no automatic <code>providedIn</code> and is added manually.
+      The root service is registered through <code>providedIn: 'root'</code>. The component service
+      is passed through <code>providers</code> on this component. The <code>platform</code> service
+      belongs to the platform injector, while the explicit service has no automatic
+      <code>providedIn</code> and is added manually.
     </p>
     <div class="demo-grid">
       <section>
@@ -82,12 +80,14 @@ export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
       <dd>One instance in the application root injector. This is the most common option.</dd>
 
       <dt><code>'platform'</code></dt>
-      <dd>Registration in the platform injector for multiple Angular applications on one platform.</dd>
+      <dd>
+        Registration in the platform injector for multiple Angular applications on one platform.
+      </dd>
 
       <dt><code>'any'</code></dt>
       <dd>
-        Historically, this created a separate instance for every injector.
-        In Angular 21.2 this option is deprecated, so new code should use an explicit
+        Historically, this created a separate instance for every injector. In Angular 21.2 this
+        option is deprecated, so new code should use an explicit
         <code>providers</code> entry or <code>root</code>.
       </dd>
 
@@ -100,8 +100,8 @@ export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
       <dt>A specific NgModule type</dt>
       <dd>
         Historically, a service was registered in a specific module through
-        <code>providedIn: SomeModule</code>. In Angular 21.2 this option is deprecated;
-        an explicit <code>providers</code> entry is preferable for standalone applications.
+        <code>providedIn: SomeModule</code>. In Angular 21.2 this option is deprecated; an explicit
+        <code>providers</code> entry is preferable for standalone applications.
       </dd>
     </dl>
   </article>
@@ -110,15 +110,16 @@ export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
     <h2>Where else a provider can be registered</h2>
     <ul>
       <li><code>providers: [Service]</code> in an NgModule — scoped to that module.</li>
-      <li><code>providers: [Service]</code> on a component — a separate instance for that component.</li>
+      <li>
+        <code>providers: [Service]</code> on a component — a separate instance for that component.
+      </li>
       <li>
         <code>providers: [{{ '{' }} provide: Token, useValue: value {{ '}' }}]</code>
         — replacement or a concrete value.
       </li>
       <li>
-        <code>useClass</code> — replace a token with another class;
-        <code>useExisting</code> — create an alias;
-        <code>useFactory + deps</code> — create a value through a factory.
+        <code>useClass</code> — replace a token with another class; <code>useExisting</code> —
+        create an alias; <code>useFactory + deps</code> — create a value through a factory.
       </li>
     </ul>
   </article>
@@ -142,9 +143,9 @@ export class RootCounterService {{ '{' }}{{ '}' }}</code></pre>
 {{ '}' }}</code></pre>
     <p>
       <code>providedIn</code> defines the scope of automatic registration.
-      <code>providers</code> defines how Angular creates or returns a value:
-      <code>useValue</code>, <code>useClass</code>, <code>useExisting</code>, or
-      <code>useFactory</code> with <code>deps</code>.
+      <code>providers</code> defines how Angular creates or returns a value: <code>useValue</code>,
+      <code>useClass</code>, <code>useExisting</code>, or <code>useFactory</code> with
+      <code>deps</code>.
     </p>
   </article>
 </section>

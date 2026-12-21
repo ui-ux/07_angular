@@ -23,8 +23,4 @@ export class ClientComponent implements OnInit {
       }),
     );
   }
-
-  trackPostById(_index: number, post: Post): number {
-    return post.id;
-  }
 }

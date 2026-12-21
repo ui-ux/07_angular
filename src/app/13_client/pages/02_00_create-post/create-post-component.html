@@ -1,0 +1,46 @@
+<section class="page-card">
+  <p class="eyebrow">HttpClient - POST</p>
+  <h2>Create one post</h2>
+  <p>The service sends a new post object to <code>/posts</code>.</p>
+
+  <form (ngSubmit)="createPost()">
+    <div>
+      <label for="create-post-user-id">User ID</label>
+    </div>
+    <div class="mb-2">
+      <input
+        id="create-post-user-id"
+        name="userId"
+        type="number"
+        min="1"
+        step="1"
+        [(ngModel)]="userId"
+      />
+    </div>
+    <div>
+      <label for="create-post-title">Title</label>
+    </div>
+    <div class="mb-2">
+      <input id="create-post-title" name="title" type="text" [(ngModel)]="title" />
+    </div>
+    <div>
+      <label for="create-post-body">Body</label>
+    </div>
+    <div class="mb-2">
+      <textarea id="create-post-body" name="body" [(ngModel)]="body"></textarea>
+    </div>
+    <div>
+      <button type="submit" [disabled]="creating">Create post</button>
+    </div>
+  </form>
+
+  @if (error) {
+  <p role="alert">{{ error }}</p>
+  } @if (createdPost; as post) {
+  <article>
+    <p role="status">Created post {{ post.id }}</p>
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.body }}</p>
+  </article>
+  }
+</section>
