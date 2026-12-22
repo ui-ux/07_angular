@@ -22,8 +22,10 @@ import { DeletePostComponent } from './13_client/pages/05_delete-post/delete-pos
 import { DependencyInjectionComponent } from './13_0_dependency-injection/dependency-injection-component';
 import { AngularConceptsComponent } from './20_angular-concepts/angular-concepts-component';
 import { DirectivesComponent } from './14_directives/component/directives-component';
-import { UnsavedChangesComponent } from './16_can-deactivate/unsaved-changes-component';
-import { UnsavedChangesGuard } from './16_can-deactivate/unsaved-changes-guard';
+import { UnsavedChangesComponent } from './16_0_can-deactivate/unsaved-changes-component';
+import { UnsavedChangesGuard } from './16_0_can-deactivate/unsaved-changes-guard';
+import { CanActivateComponent } from './16_1_can-activate/can-activate-component';
+import { CanActivateGuard } from './16_1_can-activate/can-activate-guard';
 import { TemplateDirectiveFormsComponent } from './12_forms/12_1_template-driven-forms/template-driven-forms-component';
 import { ReactiveFormsComponent } from './12_forms/12_2_reactive-forms/reactive-forms-component';
 import { ReactiveValidationComponent } from './12_forms/12_3_reactive-validation/reactive-validation-component';
@@ -78,9 +80,15 @@ export const routes: Routes = [
       { path: 'directives', component: DirectivesComponent },
       { path: 'content-projection', component: ContentProjectionComponent },
       {
-        path: 'unsaved-changes',
+        path: 'can-deactivate',
         component: UnsavedChangesComponent,
         canDeactivate: [UnsavedChangesGuard],
+      },
+      { path: 'can-activate', component: CanActivateComponent },
+      {
+        path: 'can-activate-protected',
+        component: CanActivateComponent,
+        canActivate: [CanActivateGuard],
       },
       {
         path: 'dependency-injection',

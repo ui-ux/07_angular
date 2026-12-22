@@ -1,0 +1,14 @@
+<section class="page-card">
+  <p class="eyebrow">CanActivate guard</p>
+  <h2>Allow navigation to a protected route</h2>
+  <p>The guard checks <code>allowed</code> before activating the protected route.</p>
+
+  @if (isProtectedRoute) {
+  <p role="status">Protected route activated.</p>
+  } @else {
+  <button type="button" class="mr-2" (click)="setAllowed(true)">Allow</button>
+  <button type="button" class="mr-2" (click)="setAllowed(false)">Deny</button>
+  <button type="button" class="mr-2" (click)="openProtectedPage()">Open protected page</button>
+  <p role="status">Access: {{ isAllowed ? 'allowed' : 'denied' }}</p>
+  }
+</section>
