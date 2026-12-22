@@ -23,7 +23,6 @@ import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-lifecycle',
-  standalone: true,
   templateUrl: './lifecycle-component.html',
   styleUrl: './lifecycle-component.scss',
 })
@@ -40,6 +39,9 @@ export class LifecycleComponent
 {
   readonly name = input('Angular');
   readonly logs = signal<string[]>([]);
+  readonly streamValue = signal('');
+  readonly streamEmitCount = signal(0);
+  readonly nextRenderStatus = signal('waiting');
   readonly stream = new Subject<string>();
   readonly lifecycleView = viewChild<ElementRef<HTMLElement>>('lifecycleView');
 
@@ -47,10 +49,11 @@ export class LifecycleComponent
   private doCheckCount = 0;
   private afterContentCheckedCount = 0;
   private afterViewCheckedCount = 0;
-  private afterEveryRenderCount = 0;
 
   constructor() {
-    this.stream.pipe(takeUntilDestroyed()).subscribe(value => {
+    this.stream.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((value) => {
+      this.streamValue.set(value);
+      this.streamEmitCount.update((count) => count + 1);
       this.addLog(`stream: ${value}`);
     });
 
@@ -59,20 +62,19 @@ export class LifecycleComponent
     });
 
     afterNextRender(() => {
+      this.nextRenderStatus.set('completed');
       this.addLog('afterNextRender callback');
     });
 
     afterEveryRender(() => {
-      this.afterEveryRenderCount += 1;
+      // afterEveryRender is for post-render work. Do not mutate component state here.
     });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     const change = changes['name'];
     if (change) {
-      this.addLog(
-        `ngOnChanges: ${String(change.previousValue)} -> ${String(change.currentValue)}`,
-      );
+      this.addLog(`ngOnChanges: ${String(change.previousValue)} -> ${String(change.currentValue)}`);
     }
   }
 
@@ -110,6 +112,6 @@ export class LifecycleComponent
   }
 
   private addLog(log: string): void {
-    this.logs.update(logs => [...logs, log]);
+    this.logs.update((logs) => [...logs, log]);
   }
 }

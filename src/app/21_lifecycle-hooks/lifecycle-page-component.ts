@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { LifecycleComponent } from './lifecycle-component';
+import { LifecycleComponent } from './00_lifecycle-component/lifecycle-component';
 
 @Component({
   selector: 'app-lifecycle-page',
-  standalone: true,
   imports: [LifecycleComponent],
   templateUrl: './lifecycle-page-component.html',
   styleUrl: './lifecycle-page-component.scss',

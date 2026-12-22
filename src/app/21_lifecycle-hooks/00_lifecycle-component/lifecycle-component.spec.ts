@@ -29,6 +29,19 @@ describe('LifecycleComponent', () => {
     expect(component.logs().some(log => log.startsWith('ngOnChanges'))).toBe(true);
   });
 
+  it('updates stream value and emit count', () => {
+    component.emitStreamValue();
+
+    expect(component.streamValue()).toBe('value');
+    expect(component.streamEmitCount()).toBe(1);
+  });
+
+  it('records afterNextRender callback status', () => {
+    fixture.detectChanges();
+
+    expect(component.nextRenderStatus()).toBe('completed');
+  });
+
   it('cleans up stream subscriptions and DestroyRef callbacks', () => {
     component.emitStreamValue();
     expect(component.logs()).toContain('stream: value');
