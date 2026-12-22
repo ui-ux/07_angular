@@ -50,8 +50,9 @@ npm test -- --watch=false
 | `17_route-parameters` | Split into `00_route-parameters`, `01_nested-routes`, and `02_route-loading-strategies` |
 | `18_store` | NgRx actions, reducers, selectors, effects, entity state, and store integration |
 | `19_angular-features` | Signals, standalone components, zoneless change detection, and experimental Signal Forms |
-| `20_angular-concepts` | Change Detection, OnPush, input references, signals, and `markForCheck()` |
-| `21_environment` | Environment configuration |
+| `20_change-detection` | Change Detection, OnPush, input references, signals, and `markForCheck()` |
+| `21_lifecycle-hooks` | Component lifecycle hooks, cleanup, and render callbacks |
+| `22_environment` | Environment configuration |
 | `ANGULAR_COURSE.docx` | Detailed Ukrainian interview course with a conclusion for every learning topic |
 
 ## Angular course
@@ -91,8 +92,9 @@ The Change Detection lesson explains:
 - `src/app/app-routes.ts` contains the main route configuration.
 - `src/app/app-routing-module.ts` connects the route configuration to Angular Router.
 - `src/app/19_angular-features` is a lazy-loaded feature route tree.
-- `src/app/20_angular-concepts` contains Change Detection and OnPush examples.
-- `src/app/21_environment/environment.ts` contains environment configuration.
+- `src/app/20_change-detection` contains Change Detection and OnPush examples.
+- `src/app/21_lifecycle-hooks` contains lifecycle hooks and cleanup examples.
+- `src/app/22_environment/environment.ts` contains environment configuration.
 - `ANGULAR_COURSE.docx` contains the detailed interview course.
 - `src/app/18_store/store` contains shared NgRx actions, effects, reducers,
   selectors, and state.
@@ -124,7 +126,7 @@ server-side authorization rules. Never use demo credentials as real credentials.
 
 ## Environment and secrets
 
-`src/app/21_environment/environment.ts` contains frontend configuration.
+`src/app/22_environment/environment.ts` contains frontend configuration.
 Do not store secrets in frontend environment files because browser bundles are
 publicly downloadable.
 

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { AuthenticationComponent } from './authentication/authentication-component';
+import { AuthenticationComponent } from './000_authentication/authentication-component';
 import { AuthGuard } from './13_client/guards/auth-guard';
 import { HomeComponent } from './00_home/home-component';
 import { ElementsModelViewComponent } from './02_elements-model-view/elements-model-view-component';
@@ -20,7 +20,8 @@ import { UpdateAllTitlesComponent } from './13_client/pages/04_update-all-titles
 import { PostByIdComponent } from './13_client/pages/02_01_post-by-id/post-by-id-component';
 import { DeletePostComponent } from './13_client/pages/05_delete-post/delete-post-component';
 import { DependencyInjectionComponent } from './13_0_dependency-injection/dependency-injection-component';
-import { AngularConceptsComponent } from './20_angular-concepts/angular-concepts-component';
+import { ChangeDetectionPageComponent } from './20_change-detection/change-detection-page-component';
+import { LifecyclePageComponent } from './21_lifecycle-hooks/lifecycle-page-component';
 import { DirectivesComponent } from './14_directives/component/directives-component';
 import { UnsavedChangesComponent } from './16_0_can-deactivate/unsaved-changes-component';
 import { UnsavedChangesGuard } from './16_0_can-deactivate/unsaved-changes-guard';
@@ -146,8 +147,12 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'angular-concepts',
-        component: AngularConceptsComponent,
+        path: 'angular-change-detection',
+        component: ChangeDetectionPageComponent,
+      },
+      {
+        path: 'angular-lifecycle-hooks',
+        component: LifecyclePageComponent,
       },
     ],
   },

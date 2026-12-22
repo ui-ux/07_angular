@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AngularConceptsComponent } from './angular-concepts-component';
+import { ChangeDetectionPageComponent } from './change-detection-page-component';
 
-describe('AngularConceptsComponent', () => {
-  let fixture: ComponentFixture<AngularConceptsComponent>;
+describe('ChangeDetectionPageComponent', () => {
+  let fixture: ComponentFixture<ChangeDetectionPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AngularConceptsComponent],
+      imports: [ChangeDetectionPageComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AngularConceptsComponent);
+    fixture = TestBed.createComponent(ChangeDetectionPageComponent);
     fixture.detectChanges();
   });
 
@@ -19,6 +19,5 @@ describe('AngularConceptsComponent', () => {
 
     expect(element.querySelector('app-change-detection')).toBeTruthy();
     expect(element.querySelector('app-on-push')).toBeTruthy();
-    expect(element.querySelector('app-lifecycle')).toBeTruthy();
   });
 });

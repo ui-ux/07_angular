@@ -8,7 +8,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient, provideHttpClient } from '@angular/common/http';
-import { AuthenticationComponent } from './authentication/authentication-component';
+import { AuthenticationComponent } from './000_authentication/authentication-component';
 import { NgRxMainComponent } from './18_store/02_ng-rx-main/ng-rx-main-component';
 import { StoreModule } from '@ngrx/store';
 import { articleReducer } from './18_store/store/reducers/article-reducer';
@@ -27,7 +27,7 @@ import { StoreModulePageComponent } from './18_store/01_store-module-page/store-
 import { carReducer } from './18_store/store/reducers/car-reducer';
 import { NgrxEntityComponent } from './18_store/05_ngrx-entity/ngrx-entity-component';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
-import { environment } from './21_environment/environment';
+import { environment } from './22_environment/environment';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');

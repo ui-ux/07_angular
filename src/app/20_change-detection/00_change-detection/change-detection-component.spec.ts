@@ -20,14 +20,20 @@ describe('ChangeDetectionComponent', () => {
     component.incrementSignal();
     fixture.detectChanges();
 
-    expect(component.count()).toBe(1);
+    expect(component.signalCount()).toBe(1);
+  });
+
+  it('updates regular state', () => {
+    component.increment();
+
+    expect(component.count).toBe(1);
   });
 
   it('replaces the object reference', () => {
-    const original = component.mutableReference();
+    const original = component.mutableReference;
     component.replaceObjectReference();
 
-    expect(component.mutableReference()).not.toBe(original);
-    expect(component.mutableReference().value).toBe(1);
+    expect(component.mutableReference).not.toBe(original);
+    expect(component.mutableReference.value).toBe(1);
   });
 });

@@ -36,7 +36,8 @@ describe('NavigationComponent', () => {
     expect(links).toContain('can-deactivate');
     expect(links).toContain('can-activate');
     expect(links).toContain('nested-routes/1');
-    expect(links).toContain('angular-concepts');
+    expect(links).toContain('angular-change-detection');
+    expect(links).toContain('angular-lifecycle-hooks');
     expect(links).toContain('angular-features');
     expect(links).not.toContain('concepts');
   });
